@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '../styles/global.css';
+import { site, url } from '../lib/library';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { title, description = 'Short animated explainers for the maths in your course, organised by college, course and unit.', image, crumbs = [] } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2438E0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the videos</a>
+    <header class="top">
+      <a class="top__name" href={url('/')}>{site.name}</a>
+      <nav class="top__crumbs" aria-label="Where you are">
+        <ol>
+          <li><a href={url('/colleges/')}>Colleges</a></li>
+          {crumbs.map((c) => (
+            <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <p>{site.name}. Animated with manimGL.</p>
+    </footer>
+    <script is:inline>
+      // Runs before the first paint, so a returning visitor never sees the album without their
+      // watched cards, or the wrong card pulled out. Mirrors scripts/progress.ts.
+      (function () {
+        var state = {};
+        try { state = JSON.parse(localStorage.getItem('mx.progress.v1') || '{}') || {}; } catch (e) {}
+        var clock = function (t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); };
+        var foil = function (card) {
+          if (!card) return;
+          card.classList.add('is-foil');
+          var tick = card.querySelector('[data-tick]');
+          if (tick) tick.hidden = false;
+        };
+        var slots = [].slice.call(document.querySelectorAll('[data-slot]'));
+        slots.forEach(function (slot) { if ((state[slot.dataset.id] || {}).done) foil(slot.querySelector('.card')); });
+        [].forEach.call(document.querySelectorAll('[data-unit]'), function (unit) {
+          var n = unit.querySelectorAll('.card.is-foil').length, out = unit.querySelector('[data-watched]');
+          if (out && n) { out.textContent = ' · ' + n + ' watched'; out.hidden = false; }
+        });
+
+        var album = document.querySelector('[data-album]');
+        var big = album && album.querySelector('[data-big]');
+        if (!big) return;
+        var mine = [].slice.call(album.querySelectorAll('[data-slot]'));
+        var field = function (name) { return album.querySelector('[data-f="' + name + '"]'); };
+        var pull = function (slot, line) {
+          var card = slot.querySelector('.card'), d = card.dataset;
+          mine.forEach(function (s) { s.toggleAttribute('data-pulled', s === slot); });
+          big.setAttribute('href', card.getAttribute('href'));
+          big.dataset.id = d.id;
+          big.dataset.preview = d.preview;
+          big.style.setProperty('--band', d.band);
+          field('number').textContent = d.number;
+          field('unit').textContent = d.unit;
+          field('title').textContent = d.title;
+          field('long').textContent = d.long;
+          field('scenes').textContent = d.scenes;
+          var art = field('art');
+          if (art.getAttribute('src') !== d.art) { art.src = d.art; art.width = +d.artW; art.height = +d.artH; }
+          field('frame').style.setProperty('view-transition-name', d.vt);
+          field('state').textContent = line;
+        };
+        // Top billing: the one left unfinished, else the first not yet watched.
+        var unfinished = mine
+          .map(function (slot) { return { slot: slot, e: state[slot.dataset.id] }; })
+          .filter(function (x) { return x.e && !x.e.done && x.e.t > 5; })
+          .sort(function (a, b) { return b.e.at - a.e.at; })[0];
+        var anyWatched = mine.some(function (s) { return (state[s.dataset.id] || {}).done; });
+        var firstUnwatched = mine.filter(function (s) { return !(state[s.dataset.id] || {}).done; })[0];
+        if (unfinished) pull(unfinished.slot, 'Pick up at ' + clock(unfinished.e.t));
+        else if (firstUnwatched && anyWatched) pull(firstUnwatched, 'Up next');
+        else if (!firstUnwatched && mine[0]) pull(mine[0], 'All watched. Play it again');
+        if ((state[big.dataset.id] || {}).done) foil(big);
+      })();
+    </script>
+    <script>
+      import '../scripts/cards.ts';
+    </script>
+  </body>
+</html>

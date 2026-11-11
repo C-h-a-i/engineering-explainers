@@ -1,0 +1,29 @@
+---
+import { spoken, plural, type Video } from '../lib/library';
+
+interface Props { video: Video }
+const { video: v } = Astro.props;
+---
+<aside class="pulled" aria-label="Up next">
+  <div class="pulled__seat" data-seat>
+  <a class="card card--big" href={v.href} data-card data-big data-id={v.id} data-preview={`${v.media}/preview.mp4`} style={`--band:${v.colour}`}>
+    <span class="card__band">
+      <span class="card__num" data-f="number">{v.number}</span>
+      <span class="card__unit" data-f="unit">{v.unitLabel}</span>
+    </span>
+    <span class="card__art" data-f="frame" style={`view-transition-name:${v.vt}`}>
+      <img data-f="art" src={`${v.media}/art.jpg`} alt="" width={v.art.width} height={v.art.height} decoding="async" fetchpriority="high" />
+      <span class="card__play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11.4-6.8a1 1 0 0 0 0-1.72L9.5 4.34A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg>
+      </span>
+    </span>
+    <span class="card__title" data-f="title">{v.title}</span>
+    <span class="card__foot">
+      <span data-f="long">{spoken(v.duration)}</span>
+      <span data-f="scenes">{v.chapters.length ? plural(v.chapters.length, 'scene') : ''}</span>
+    </span>
+    <span class="card__glare" aria-hidden="true"></span>
+  </a>
+  </div>
+  <p class="pulled__state" data-f="state">Start here</p>
+</aside>

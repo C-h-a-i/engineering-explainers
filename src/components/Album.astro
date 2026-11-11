@@ -1,0 +1,32 @@
+---
+import BigCard from './BigCard.astro';
+import Card from './Card.astro';
+import { plural, total, type Course } from '../lib/library';
+
+interface Props { course: Course }
+const { course } = Astro.props;
+const first = course.videos[0];
+let n = 0;
+---
+<div class="album" data-album>
+  {first && <BigCard video={first} />}
+  <div class="album__pages">
+    {course.units.map((unit) => (
+      <section class="unit" data-unit aria-labelledby={`unit-${unit.number}`}>
+        <header class="unit__head">
+          <h2 id={`unit-${unit.number}`}>{unit.label}{unit.title && <span class="unit__title">{unit.title}</span>}</h2>
+          <p class="unit__meta">
+            {plural(unit.videos.length, 'card')} · {total(unit.duration)}<span data-watched hidden></span>
+          </p>
+        </header>
+        <ul class="unit__cards" role="list">
+          {unit.videos.map((v) => <Card video={v} index={n++} pulled={v.id === first.id} />)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../scripts/album.ts';
+</script>

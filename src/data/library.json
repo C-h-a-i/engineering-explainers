@@ -1,0 +1,825 @@
+{
+  "site": {
+    "name": "Math Explainers"
+  },
+  "colleges": [
+    {
+      "slug": "pes-university",
+      "name": "PES University",
+      "courses": [
+        {
+          "slug": "ue26ma141a",
+          "code": "UE26MA141A",
+          "units": [
+            {
+              "number": 1,
+              "videos": [
+                {
+                  "number": "1.1",
+                  "slug": "1-1-limits-of-two-variables",
+                  "title": "Limits of functions of two variables",
+                  "short": "Limits of two variables",
+                  "duration": 316.1,
+                  "media": "/media/pes-university/ue26ma141a/1.1",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 70.5,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Why 2D is harder",
+                      "text": "In one variable, a limit is a fairly modest question. You walk toward a point along the number line, and there are only two ways to arrive: from the left, or from the right. If both directions agree, the limit exists. But the moment we step up to two variables, the ground beneath us opens into an entire plane. And now, there are infinitely many ways to arrive. Straight lines, from every angle. Curves. Even spirals. That is what makes limits in two variables so much more delicate."
+                    },
+                    {
+                      "t": 33.5,
+                      "title": "A function of two variables is a surface",
+                      "text": "So what does a function of two variables actually look like? Take z equals the square root of one minus x squared minus y squared. To every point x comma y on the floor, it assigns a height z. Lift every point to its height, and you get a surface. Here, a dome. And notice the function only makes sense where x squared plus y squared is at most one. That disc is the domain. With that picture in mind, a limit asks a very visual question: as we close in on a point on the floor, what height is the surface heading towards?"
+                    },
+                    {
+                      "t": 70.6,
+                      "title": "The epsilon-delta definition, as a picture",
+                      "text": "Here is how we make that precise. Pick a target height, L. Now draw a thin band around it, from L minus epsilon to L plus epsilon. That band is your tolerance. The limit equals L if, no matter how thin you make that band, you can find a small disc of radius delta around the point, so that the surface above the disc stays entirely inside the band. Shrink epsilon, and delta shrinks to keep up. If that game can always be won, the limit is L."
+                    },
+                    {
+                      "t": 103,
+                      "title": "Example one: xy / (x^{2} + y^{2})",
+                      "text": "Let's test that on our first example. f of x y equals x y over x squared plus y squared, as x y approaches the origin. Here is its surface. Let's approach the origin along straight lines, y equals m x. Substituting, we get m x squared, over x squared times one plus m squared. The x squared cancels, leaving m over one plus m squared. Now watch what happens as we change the slope m. Each line arrives at a different height. Along m equals one, the surface heads to one half. Along m equals zero, it heads to zero. Different paths, different answers. So this limit does not exist.",
+                      "spoken": "Example one: xy over x squared plus y squared"
+                    },
+                    {
+                      "t": 148.8,
+                      "title": "The trap: x^{3}y / (x^{6} + y^{2})",
+                      "text": "Now for a sneakier one. x cubed y, over x to the sixth plus y squared. Again, we try straight lines, y equals m x. And this time, every single line arrives at height zero. It's very tempting to stop here and say the limit is zero. But look closer. Hiding between those straight lines is a ridge. If we approach along the curve y equals m x cubed, the powers balance perfectly, and we get m over one plus m squared. The answer depends on m once again. So the limit does not exist. The lesson: trying paths can prove a limit does not exist. It can never prove that it does.",
+                      "spoken": "The trap: x cubed y over x to the six plus y squared"
+                    },
+                    {
+                      "t": 193.1,
+                      "title": "Example two: blowing up",
+                      "text": "There is a second way a limit can fail. Take x plus root y, over x squared plus y squared. Along the path y equals m x squared, the numerator shrinks like x, but the denominator shrinks like x squared. The bottom wins the race to zero, and the whole expression shoots off to infinity. A limit must be a finite number. So once again, this limit does not exist."
+                    },
+                    {
+                      "t": 220.1,
+                      "title": "Proving a limit does exist",
+                      "text": "So far we've only shown limits failing. But how do you prove a limit does exist? Paths can't do it, so we trap the function instead. Take x squared y, over x squared plus y squared. Notice that x squared over x squared plus y squared is always between zero and one. So the size of f is at most the size of y. Picture it: the surface is squeezed between two sheets, plus and minus the size of y, and both sheets are pinned to zero at the origin. Since the size of y goes to zero, f has no choice: the limit is zero. In epsilon delta language: whenever the distance to the origin is less than delta, the size of f is less than delta. So choosing delta equal to epsilon wins the game every time. And once you know some limits, your notes' rules let you combine them: limits of sums, products, and quotients behave exactly as you'd hope, as long as you never divide by a limit of zero."
+                    },
+                    {
+                      "t": 282.9,
+                      "title": "Exam checklist",
+                      "text": "So here is your checklist. First, try straight lines, y equals m x. If the answer depends on m, the limit does not exist. Second, if every line agrees, try curved paths, like y equals m x squared or m x cubed, chosen so the powers balance. Third, if the value blows up to infinity, the limit does not exist. And finally, to prove a limit does exist, paths are not enough. You need the epsilon delta definition."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.2",
+                  "slug": "1-2-partial-derivatives",
+                  "title": "Partial derivatives",
+                  "duration": 202.8,
+                  "media": "/media/pes-university/ue26ma141a/1.2",
+                  "art": {
+                    "width": 1000,
+                    "height": 760
+                  },
+                  "still": 151,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Which slope?",
+                      "text": "For a function of one variable, the derivative has a beautifully simple meaning. It's the slope of the tangent line. Slide along the curve, and the slope tells you how steeply you're climbing. But now let's give the function a second input. The curve becomes a surface. Stand at a point on it, and ask: how steep is it here? Well, it depends which way you walk. Head one way, and you climb. Turn, and you might go downhill. On a surface, slope depends on direction. So let's start with the two simplest directions there are: the x direction, and the y direction."
+                    },
+                    {
+                      "t": 37,
+                      "title": "Slice in the x direction",
+                      "text": "Here is the surface z equals x cubed plus y cubed minus three x y. To walk purely in the x direction, we freeze y at some fixed value, y nought. Geometrically, that's a vertical plane, slicing straight through the surface. Where they meet is a curve. And that curve is just an ordinary one variable graph again. So we can do ordinary calculus on it. Take a second point, a distance h further along. The secant line joins them. Now let h shrink towards zero. The secant swings into the tangent line. Its slope is the partial derivative of f with respect to x."
+                    },
+                    {
+                      "t": 77.7,
+                      "title": "The y direction",
+                      "text": "The y direction works in exactly the same way. This time we freeze x at x nought, and slice the other way. The cut gives a new curve, and the slope of its tangent is the partial derivative with respect to y. So at every point, we get two tangent lines, one for each direction."
+                    },
+                    {
+                      "t": 96.9,
+                      "title": "Computing: freeze the other variable",
+                      "text": "The good news is that computing partial derivatives needs no new rules. Take z equals x cubed plus y cubed minus three x y. To find the partial with respect to x, treat y as a constant. Just a number, locked in place. x cubed gives three x squared. y cubed is a constant, so it gives zero. And three x y is a constant times x, so it gives three y. Altogether, three x squared minus three y. For the partial with respect to y, we lock x instead, and get three y squared minus three x. Let's check at the point two comma one. The formula says the x slope is twelve minus three, which is nine. And sure enough, the tangent line rises nine units for every one unit across."
+                    },
+                    {
+                      "t": 145.7,
+                      "title": "Riding across the surface",
+                      "text": "Now let the point wander across the surface, carrying both tangent lines with it. Watch the two readouts change as it moves. Steep places give large partials. Gentle places give small ones. And at a few special points, something interesting happens. At one comma one, and again at the origin, both partial derivatives become zero, and both tangent lines lie perfectly flat. Points like these are where maxima and minima live. But that's a story for a later video."
+                    },
+                    {
+                      "t": 177.6,
+                      "title": "Summary",
+                      "text": "So here's the summary. The partial derivative with respect to x, written d z by d x, z x, or f x, is the slope in the x direction, with y held constant. The partial with respect to y is the slope in the y direction, with x held constant. And formally, it's the familiar limit of a difference quotient, where only one variable gets nudged."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.3",
+                  "slug": "1-3-mixed-partials",
+                  "title": "Second-order and mixed partial derivatives",
+                  "short": "Mixed partials",
+                  "duration": 225.7,
+                  "media": "/media/pes-university/ue26ma141a/1.3",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 43,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "From slope to change of slope",
+                      "text": "The first derivative tells you the slope. The second derivative tells you how that slope is changing. Watch the tangent line as it slides along this curve. Here, it's turning anticlockwise. The slope is increasing, the second derivative is positive, and the curve bends upward, like a cup. Here, it turns clockwise. The slope is decreasing, the second derivative is negative, and the curve bends downward, like a cap. That's concavity."
+                    },
+                    {
+                      "t": 30,
+                      "title": "f_{xx} and f_{yy}: concavity in each direction",
+                      "text": "With two variables, we can ask about concavity in each direction separately. Take the surface z equals x squared minus y squared. Slice it in the x direction, and the cut is a cup. Indeed, f x x equals two, which is positive, so the surface is concave up in the x direction. Now slice in the y direction. This cut is a cap. f y y equals minus two, negative, so it's concave down in the y direction. Same point, two directions, opposite curvatures. That's exactly what makes this shape a saddle.",
+                      "spoken": "f x x and f y y: concavity in each direction"
+                    },
+                    {
+                      "t": 67.5,
+                      "title": "The mixed partial: a slope that twists",
+                      "text": "But there's a third kind of second derivative, and it's the most interesting one. Let's go back to z equals x cubed plus y cubed minus three x y. At a point, draw the tangent line in the x direction. Its slope is f x. Now, instead of moving along x, step sideways, in the y direction, and draw the x tangent again. And again. Watch the tangent lines twist, like the teeth of a comb. Every time y goes up by one, the x slope drops by three. That rate of change is the mixed partial, f x y, and here it equals minus three. In words: f x y tells you how the slope in the x direction changes as you move in the y direction."
+                    },
+                    {
+                      "t": 116.1,
+                      "title": "Order doesn't matter: f_{xy} = f_{yx}",
+                      "text": "Now flip the roles. Draw the tangent lines in the y direction, and step along x instead. They twist too, and at exactly the same rate: minus three. This isn't a coincidence. Whenever the second derivatives are continuous, the two mixed partials are equal. The order of differentiation doesn't matter. One warning about notation, though. f x y means differentiate by x first, then y. But in the d notation, that's written d squared f over d y d x. The subscripts read left to right. The d notation reads right to left.",
+                      "spoken": "Order doesn't matter: f x y equals f y x"
+                    },
+                    {
+                      "t": 154.7,
+                      "title": "Worked example",
+                      "text": "Let's check this on the example from your notes. f equals log of x squared plus y squared, plus inverse tan of y over x. Differentiating once, f x is two x minus y, over x squared plus y squared. And f y is two y plus x, over the same denominator. Now differentiate f x with respect to y, using the quotient rule. We get y squared minus x squared minus four x y, over x squared plus y squared, all squared. Now differentiate f y with respect to x. The working is different, but the answer is exactly the same. f x y equals f y x, just as promised."
+                    },
+                    {
+                      "t": 200.7,
+                      "title": "Summary",
+                      "text": "To summarise. f x x and f y y measure concavity in the x and y directions. The mixed partial f x y measures how the x slope changes as you move in y. When the second derivatives are continuous, f x y equals f y x. And watch the order: f x y is written d squared f over d y d x."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.4",
+                  "slug": "1-4-chain-rule",
+                  "title": "Total derivative and chain rule",
+                  "short": "Chain rule",
+                  "duration": 257.3,
+                  "media": "/media/pes-university/ue26ma141a/1.4",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 32.2,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "A point on the move",
+                      "text": "Picture a point travelling along a path on the floor. Its position at time t is x of t, comma, y of t. Directly above it, a marker rides along the surface, and its height is u equals f of x comma y. As time ticks forward, the height rises and falls. So here's the question: how fast is u changing with time? The tricky part is that, as t moves, both x and y change at once. The height is being pushed in two different ways simultaneously."
+                    },
+                    {
+                      "t": 34.7,
+                      "title": "Splitting one step into two",
+                      "text": "Let's zoom in on one tiny step along the path. In a small time delta t, the point moves a little in x, delta x, and a little in y, delta y. Break the step into two stairs. Along the first stair, only x changes, so the height changes by the x slope times delta x. That's partial u partial x, times delta x. Along the second stair, only y changes, so the height changes by partial u partial y, times delta y. Add the two together. Now divide everything by delta t, and let delta t shrink to zero. Delta x over delta t becomes d x d t. Delta y over delta t becomes d y d t. And we arrive at the chain rule: d u d t equals partial u partial x times d x d t, plus partial u partial y times d y d t."
+                    },
+                    {
+                      "t": 92.8,
+                      "title": "The dependency tree",
+                      "text": "There's a lovely way to remember this. Draw a tree. u sits at the top. It depends on x and y. And each of those depends on t. Label every branch with its derivative. Now the rule is simple: multiply along each path from top to bottom, and add up all the paths. Two paths, two terms. And if u also depends on a third variable z, the tree just grows another branch, and the formula grows another term. A small warning: in your notes, the three variable formula is missing a d x d t. Each term needs both of its factors."
+                    },
+                    {
+                      "t": 130.8,
+                      "title": "Worked example",
+                      "text": "Let's try the example from your notes. u equals sine of x over y, where x is e to the t, and y is t squared. Using the chain rule: partial u partial x is cos of x over y, times one over y. Multiply by d x d t, which is e to the t. Partial u partial y is cos of x over y, times minus x over y squared. Multiply by d y d t, which is two t. Substitute back, tidy up, and we get t minus two over t cubed, times e to the t, times cos of e to the t over t squared. Now check by brute force. Substitute first, so u equals sine of e to the t over t squared, and differentiate directly. Exactly the same answer."
+                    },
+                    {
+                      "t": 184.2,
+                      "title": "Composite functions",
+                      "text": "What if x and y depend on two variables, r and s? The tree simply gets two variables at the bottom. To find partial u partial r, follow every path that ends at r: multiply along each, and add. The same for s. Here's an example from your notes. z is a function of u and v, where u equals e to the x plus y, and v equals x minus y. Partial z partial x picks up e to the x plus y from u, and plus one from v. Partial z partial y picks up the same e to the x plus y, but minus one from v. Subtract them, the e terms cancel, and we're left with two times partial z partial v."
+                    },
+                    {
+                      "t": 231,
+                      "title": "Summary",
+                      "text": "To summarise. The total derivative, d u d t, equals partial u partial x times d x d t, plus partial u partial y times d y d t. To build any chain rule, draw the dependency tree, multiply along each path, and add the paths. And for composite functions, the same rule gives you the partial derivatives with respect to each new variable."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.5",
+                  "slug": "1-5-implicit-differentiation",
+                  "title": "Implicit differentiation",
+                  "duration": 271.6,
+                  "media": "/media/pes-university/ue26ma141a/1.5",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 60.5,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The impossible slope",
+                      "text": "Here's a curve. x cubed plus y cubed equals three x y. It loops around, crosses itself, and trails off forever in both directions. Now, a simple question. What's the slope of the tangent line, right here? The usual plan is to solve for y, and then differentiate. So let's try. This is a cubic in y, so we need the cubic formula... and it gets ugly. Really ugly. And differentiating it would be even worse. But actually, this plan was doomed from the start. Look at this vertical line. It hits the curve three times. So y isn't even a function of x here. And yet, everywhere except that crossing point, this curve has a perfectly good tangent line. It turns out there's a way to find its slope in a single line. And you already know it."
+                    },
+                    {
+                      "t": 52.9,
+                      "title": "Wait, we've seen this before",
+                      "text": "To see it, we need to remember something. Back in video two, we met this surface: z equals x cubed plus y cubed minus three x y. Now, slide a flat plane down, to height zero. Watch where it cuts the surface. It's our curve! That tangled loop was hiding inside the surface all along. It's just a contour line, the set of points where the surface sits at height zero. And that's what any equation like f of x y equals a constant really means: walking around a surface, at a fixed height."
+                    },
+                    {
+                      "t": 87.8,
+                      "title": "The level-walking trick",
+                      "text": "So imagine a tiny walker, following that contour. Take one small step. Just like last video, split the step into two stairs. The x stair changes the height by f x times d x. Here, it goes up. But the walker must stay level. So the y stair has to bring the height back down, by exactly the same amount. Up plus down equals zero: f x d x plus f y d y equals zero. Rearrange, and there it is. d y d x equals minus f x over f y. That minus sign isn't a quirk. It's the walker cancelling out the climb. And notice, this is just the chain rule from last time: the total change in f along the curve must be zero."
+                    },
+                    {
+                      "t": 134.5,
+                      "title": "Back to the loop, with two surprises",
+                      "text": "Now back to our impossible loop. Here, f x is three x squared minus three y, and f y is three y squared minus three x. So the slope is minus x squared minus y, over y squared minus x. Let's put it to work. As the dot travels around, the formula's slope matches the tangent line perfectly, at every single point. No cubic formula required. But watch closely. At the far right of the loop, the tangent stands straight up, and the slope shoots off to infinity. That's exactly where f y equals zero. That's why your notes insist that f y must not be zero. And here's something stranger. At the origin, where the curve crosses itself, the formula gives zero over zero. Two branches pass through this point, with two different tangent lines. No single slope could ever describe it."
+                    },
+                    {
+                      "t": 191.7,
+                      "title": "Your turn",
+                      "text": "Now it's your turn. Here's a problem straight from your notes. u equals x log x y, where x cubed plus y cubed plus three x y equals one. Find d u d x. Pause the video, and give it a go. Ready? First, the constraint gives d y d x, using our new formula: minus x squared plus y, over y squared plus x. Next, u depends on x directly, and also through y. So d u d x is the partial with respect to x, plus the partial with respect to y times d y d x. That's one plus log x y, plus x over y times d y d x. Substitute, and we're done."
+                    },
+                    {
+                      "t": 243.5,
+                      "title": "The payoff",
+                      "text": "So let's go back to where we started. That tangled curve, which we couldn't even solve for y. Now we know its slope at every point. The trick was to see the curve as a contour, a path of constant height, and to keep the walker level. Up in x, down in y. d y d x equals minus f x over f y, as long as f y isn't zero. You never needed to solve for y. You just needed to stay level."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.6",
+                  "slug": "1-6-composite-functions",
+                  "title": "Composite functions",
+                  "duration": 142.3,
+                  "media": "/media/pes-university/ue26ma141a/1.6",
+                  "art": {
+                    "width": 720,
+                    "height": 700
+                  },
+                  "still": 45,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "A puzzle with no formula",
+                      "text": "Here's a strange exam question. u equals F of x minus y, y minus z, z minus x. We're not told what F is. It could be anything. And yet we're asked to prove that u x plus u y plus u z equals zero. How can we prove anything about a function we don't even know? The secret is in how the inputs are built."
+                    },
+                    {
+                      "t": 24.6,
+                      "title": "The tree does the work",
+                      "text": "Name the inputs: r equals x minus y, s equals y minus z, and t equals z minus x. Now u depends on r, s and t, and each of those depends on x, y and z. Draw the tree, and use the rule from the chain rule video: multiply along each path, then add. For u x: r gives plus one, s gives zero, t gives minus one. So u x equals u r minus u t. In the same way, u y equals minus u r plus u s, and u z equals minus u s plus u t. Add all three, and every term cancels. Zero, just as promised. And here's why it had to happen. If you increase x, y and z by the same amount, none of the differences change, so u doesn't change either. The sum u x plus u y plus u z measures exactly that change, so it must be zero."
+                    },
+                    {
+                      "t": 86.2,
+                      "title": "Example two",
+                      "text": "The second example from your notes: w equals G of u and v, where u equals x squared plus y squared, and v equals x y. Same method. w x equals w u times two x, plus w v times y. And w y equals w u times two y, plus w v times x. Add them, and group: w x plus w y equals two times x plus y, times w u, plus x plus y, times w v. We can even factor out x plus y."
+                    },
+                    {
+                      "t": 124.7,
+                      "title": "Summary",
+                      "text": "So, for composite functions: name the inner variables, draw the dependency tree, multiply along each path and add. And when a question asks you to prove a combination is zero, look for a symmetry, like shifting every variable by the same amount."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.7",
+                  "slug": "1-7-eulers-theorem",
+                  "title": "Homogeneous functions and Euler's theorem",
+                  "short": "Euler's theorem",
+                  "duration": 334.6,
+                  "media": "/media/pes-university/ue26ma141a/1.7",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 118.2,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "A suspicious coincidence",
+                      "text": "Here's a function: f equals x cubed minus three x y squared. Let's do something that looks completely random. At any point, take x times the partial derivative with respect to x, add y times the partial with respect to y, and compare that with three times f. Let's try a point. They match. Another point. They match again. And again. Every single point we try, they agree exactly. Is that a coincidence? Let's try a different function: f equals x squared plus y. Now they don't match at all. So what's so special about the first function? Why should the slopes, weighted by x and y, add up to exactly three times the height?"
+                    },
+                    {
+                      "t": 46.3,
+                      "title": "The real definition: scaling",
+                      "text": "The answer is all about scaling. Take a point, and stretch it outwards by a factor t, so x becomes t x, and y becomes t y. In x cubed, we pick up t cubed. In three x y squared, one t from x, two from y squared: t cubed again. Every term picks up exactly the same factor. So f of t x, t y equals t cubed times f of x, y. A function with this property is called homogeneous of degree n. Here, degree three. Your notes write the same idea differently: f equals x to the n, times some function of y over x. For example, x cubed cos of y over x is homogeneous of degree three. And the degree doesn't have to be a whole number. Root x plus root y has degree one half, and x plus y, over x squared plus y squared, has degree minus one. One technical point: we take t positive, and the x to the n form needs x to be non zero."
+                    },
+                    {
+                      "t": 112.7,
+                      "title": "What homogeneity looks like",
+                      "text": "What does this look like? Here's a degree two surface. Draw rays out from the origin. Above each ray, the surface rises like t squared: a parabola, just scaled differently in each direction. So a homogeneous function is completely decided by its values on a circle around the origin. Everything else follows by scaling."
+                    },
+                    {
+                      "t": 134.8,
+                      "title": "Why Euler's theorem is true",
+                      "text": "Now we can see why the coincidence happens. Fix a point, and walk outward along its ray. Define g of t as f of t x, t y. On one hand, by homogeneity, g of t is t to the n times f of x, y. So its derivative is n t to the n minus one, times f. On the other hand, use the chain rule from video four. t feeds into t x and t y, so g prime of t equals x times f x, plus y times f y, both evaluated at t x, t y. Now set t equal to one, and compare. x f x plus y f y equals n f. That's Euler's theorem. And it has a lovely meaning: the left side measures how fast f grows as you stretch the point outward. Homogeneity says that rate is exactly n times f. This needs f to be differentiable, and homogeneous of degree n."
+                    },
+                    {
+                      "t": 196,
+                      "title": "When it breaks",
+                      "text": "So why did x squared plus y fail? Because it isn't homogeneous. Scale the point, and x squared picks up t squared, but y only picks up t. The terms don't scale together. The left side gives two x squared plus y, but two f is two x squared plus two y. They're different. This is a classic exam mistake: always check homogeneity before you use Euler's theorem."
+                    },
+                    {
+                      "t": 223.7,
+                      "title": "The exam trick",
+                      "text": "Now, here's the trick examiners love. Often u itself isn't homogeneous, but some function of u is. Say g of u is homogeneous of degree n. Apply Euler to g, and use the chain rule: g prime of u, times x u x plus y u y, equals n g of u. Divide by g prime, provided it isn't zero. So x u x plus y u y equals n g of u over g prime of u. Let's try it. In your notes, log u equals x cubed plus y cubed, over three x plus four y. That's degree three minus one, which is two. Here g is log, so g over g prime is u log u. The answer is two u log u. Your turn. Sine u equals x plus two y plus three z, over x to the eight plus y to the eight plus z to the eight. Pause and try it. The degree is one minus eight: minus seven. g is sine, so g over g prime is tan u. The answer: minus seven tan u. This needs cos u to be non zero."
+                    },
+                    {
+                      "t": 301.4,
+                      "title": "The payoff",
+                      "text": "So, back to our mystery. Those dots matched every time because every term of x cubed minus three x y squared scales by t cubed. To summarise: f is homogeneous of degree n if f of t x, t y equals t to the n, times f. Then x f x plus y f y equals n f. If u isn't homogeneous, find a function of u that is, and use n g over g prime. And always check homogeneity first."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.8",
+                  "slug": "1-8-taylors-theorem",
+                  "title": "Taylor's theorem in two variables",
+                  "short": "Taylor's theorem",
+                  "duration": 363.7,
+                  "media": "/media/pes-university/ue26ma141a/1.8",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 104.8,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Every smooth surface is secretly flat",
+                      "text": "Here's a wavy surface: z equals e to the x, times cos y. Let's pick a point on it, and zoom in. Closer. And closer. Notice something? The bumps are flattening out. Zoom in far enough, and any smooth surface looks almost exactly like a flat plane. But zoom back out, and the plane stops fitting. So here's our question: near a point, what's the best polynomial imitation of a surface? And here's a challenge to keep in mind. Can you work out e to the one point one, times cos of zero point eight, using nothing but e and root two? By the end of this video, you'll do it by hand, correct to three decimal places."
+                    },
+                    {
+                      "t": 43.1,
+                      "title": "The one-variable warm-up",
+                      "text": "Let's warm up in one variable, with e to the x, near zero. The simplest imitation is a constant: just match the height. Better: the tangent line, which also matches the slope. Better still: add a squared term, chosen so the curvature matches too. That's a parabola. Add a cubed term, and it hugs the curve over an even wider stretch. Each new term makes one more derivative agree at the centre. That's Taylor's series: f of a plus h equals f of a, plus h f prime of a, plus h squared over two factorial, f double prime of a, and so on."
+                    },
+                    {
+                      "t": 81.8,
+                      "title": "Degree one: the tangent plane",
+                      "text": "Now two variables. The first step is the tangent plane. Start at the height f of a, b. Step h in the x direction, and the height changes by about h times f x. Step k in the y direction, and it changes by about k times f y. Add them up, and you get a flat plane that touches the surface at our point. These are exactly the slopes we met in video two."
+                    },
+                    {
+                      "t": 108.1,
+                      "title": "Where the one-two-one pattern comes from",
+                      "text": "But where do the higher terms come from, and why does the middle one have a two in it? Here's the trick, the same one we used for Euler's theorem. Walk along a straight line from a, b, in the direction h, k. Define g of t as f of a plus t h, b plus t k. Now g is a function of one variable, so we can use ordinary Taylor: g of one equals g of zero, plus g prime of zero, plus g double prime of zero over two factorial, and so on. The chain rule gives g prime equals h f x plus k f y. Differentiate again: h squared f x x, plus h k f x y, plus k h f y x, plus k squared f y y. And since the mixed partials are equal, the two middle terms combine into two h k f x y. One, two, one. Just like expanding h plus k, squared. That's why your notes write the operator h d by d x plus k d by d y, raised to the power n. The third order terms follow the pattern one, three, three, one. Finally, writing h as x minus a and k as y minus b gives the usual form. And with a and b both zero, it's called Maclaurin's series."
+                    },
+                    {
+                      "t": 192.6,
+                      "title": "Degree two hugs better",
+                      "text": "Let's add the quadratic terms. The flat plane bends into a curved surface, and it hugs the real surface over a much wider region. Watch the error near the point. For the plane, it shrinks like the distance squared. For the quadratic, like the distance cubed. Each extra degree buys another power of accuracy."
+                    },
+                    {
+                      "t": 213.7,
+                      "title": "Worked example, and the challenge",
+                      "text": "Now the example from your notes: expand e to the x cos y about one comma pi by four, up to quadratic terms. At this point, the function and every derivative we need is plus or minus e over root two. f, f x and f x x are plus e over root two. f y, f x y and f y y are minus e over root two. Put them into the formula, and factor out e over root two. Now our challenge. Take x equals one point one, so x minus one is zero point one. And y equals zero point eight, so y minus pi by four is about zero point zero one four six. The linear terms alone give two point zero eight six. Add the quadratic terms, and we get two point zero nine two nine. The true value is two point zero nine three zero. Correct to three decimal places, by hand."
+                    },
+                    {
+                      "t": 276.1,
+                      "title": "Exam traps",
+                      "text": "A few exam traps. Your notes' tan inverse of y over x example checks out: pi by four, minus a half x minus one, plus a half y minus one, plus a quarter x minus one squared, minus a quarter y minus one squared. But the third example, e to the x log one plus y, has a mistake in its final line. The setup is right, but the answer should be y plus x y minus a half y squared, plus a half x squared y, minus a half x y squared, plus a third y cubed. And three classic mistakes: forgetting the two on the mixed term, forgetting the factorials, and evaluating the derivatives at x, y instead of at the point a, b."
+                    },
+                    {
+                      "t": 324.2,
+                      "title": "Honest limits, and summary",
+                      "text": "One honest caveat. A Taylor polynomial is an approximation near the point. The infinite series equals the function only for well behaved functions, like the ones in your notes. Some smooth functions have every derivative equal to zero at a point, and still aren't zero, so their Taylor series misses them completely. To summarise: the first order terms give the tangent plane. The second order terms add curvature, with the pattern one, two, one. Evaluate every derivative at the point a, b. And now you can work out e to the one point one times cos zero point eight by hand."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.9",
+                  "slug": "1-9-maxima-and-minima",
+                  "title": "Maxima and minima",
+                  "duration": 371.4,
+                  "media": "/media/pes-university/ue26ma141a/1.9",
+                  "art": {
+                    "width": 1000,
+                    "height": 464
+                  },
+                  "still": 22.3,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Three flat points",
+                      "text": "Picture a landscape. Here's a mountain top. Here's the bottom of a valley. And here's a mountain pass, the low point between two peaks. At all three places, the ground is perfectly flat. Lay a sheet of glass on any of them, and it sits horizontally. Yet they're completely different. From the peak, every direction goes down. From the valley, every direction goes up. And from the pass, two directions go down, and two go up. That's called a saddle point. So how can a formula tell these apart, without drawing a single picture?"
+                    },
+                    {
+                      "t": 36.9,
+                      "title": "Step one: find the flat points",
+                      "text": "Step one is easy. At any of these flat points, the slope in every direction is zero. In particular, f x equals zero, and f y equals zero. So we solve these two equations together. The solutions are the critical points: the candidates. But as we've just seen, a candidate could be a peak, a valley, or a saddle."
+                    },
+                    {
+                      "t": 60.4,
+                      "title": "Why rt − s^{2} works",
+                      "text": "To decide, we use Taylor's theorem from the last video. At a critical point, the first derivatives are zero, so the linear terms vanish. What's left is the quadratic part: one half of r h squared, plus two s h k, plus t k squared. Here r is f x x, s is f x y, and t is f y y. So everything depends on the sign of this quadratic. Let's complete the square. It equals r times: h plus s k over r, all squared, plus r t minus s squared, times k squared over r squared. Now look at the bracket. If r t minus s squared is positive, both pieces are positive, so the bracket is always positive. Then the sign is simply the sign of r. r positive means the surface curves up in every direction: a minimum. r negative: a maximum. But if r t minus s squared is negative, the bracket can be positive in some directions and negative in others. That's a saddle. Watch: as s grows, the bowl flattens, and the moment s squared overtakes r t, it flips into a saddle. And if r t minus s squared is exactly zero, the quadratic is flat in some direction, and the test simply can't decide.",
+                      "spoken": "Why r t minus s squared works"
+                    },
+                    {
+                      "t": 144.6,
+                      "title": "The doubtful case",
+                      "text": "Here's why that last case really is doubtful. Take x to the four plus y to the four, x to the four minus y to the four, and minus x to the four minus y to the four. At the origin, all three have r, s and t equal to zero. So r t minus s squared is zero for all of them. Yet the first is a minimum, the second is a saddle, and the third is a maximum. Zero means investigate further. It does not mean there's no extreme value."
+                    },
+                    {
+                      "t": 177.9,
+                      "title": "Example one, finished properly",
+                      "text": "Let's do the first example from your notes. f equals x to the four plus y to the four, minus two x squared, plus four x y, minus two y squared. Setting f x and f y to zero gives two cubic equations. Here's the trick: add them, and almost everything cancels, leaving x cubed plus y cubed equals zero. So y equals minus x. Substituting back gives x cubed minus two x equals zero, so x is zero, or plus or minus root two. At root two, minus root two: r is twenty, s is four, t is twenty. r t minus s squared is three hundred and eighty four, positive, and r is positive. A minimum, with value minus eight. The same at minus root two, root two. Now the origin. Here r t minus s squared is zero, and your notes stop. Let's finish it. Along the line y equals x, f equals two x to the four, which is positive. But along y equals zero, f equals x to the four minus two x squared, which is negative near the origin. Up one way, down another. So the origin is not an extreme value at all."
+                    },
+                    {
+                      "t": 254.7,
+                      "title": "Example two, corrected",
+                      "text": "The second example: x cubed y squared, times one minus x minus y. The maximum is at one half, one third, with value one over four hundred and thirty two. Your notes get that right. But there are two slips in the working. The first bracket should be one minus two times a half minus a third, which is minus a third. With that corrected, r t minus s squared equals one over one hundred and forty four, not one over fourteen. And one more subtle point: f x and f y are zero along both entire axes, not just at the origin. Always solve the equations completely."
+                    },
+                    {
+                      "t": 296.8,
+                      "title": "The triangle",
+                      "text": "And here's a beautiful one. In a triangle, how large can cos A, cos B, cos C be? Since C equals pi minus A minus B, this is a function of two variables. Setting the partial derivatives to zero gives A equals B equals pi by three. There, r equals minus one, s equals minus a half, and t equals minus one. So r t minus s squared is three quarters, positive, and r is negative. A maximum. The triangle is equilateral, and the maximum value is one eighth."
+                    },
+                    {
+                      "t": 335.2,
+                      "title": "Exam checklist",
+                      "text": "So here's the exam checklist. First, solve f x equals zero and f y equals zero, completely. Second, at each point, find r, s and t, and compute r t minus s squared. If it's positive, check r: positive for a minimum, negative for a maximum. If it's negative, it's a saddle point. If it's zero, the test is doubtful, so investigate further, for example along different paths. And remember, these are local maxima and minima: the highest or lowest point nearby."
+                    }
+                  ]
+                },
+                {
+                  "number": "1.10",
+                  "slug": "1-10-lagrange-multipliers",
+                  "title": "Lagrange multipliers",
+                  "duration": 284.9,
+                  "media": "/media/pes-university/ue26ma141a/1.10",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 26.4,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The trail on the hill",
+                      "text": "Here's a hill. And here's a hiking trail: a loop that winds around its side, but never goes over the top. Suppose you have to stay on the trail. Where on it are you highest? The summit is no help: you're not allowed to leave the path. As you walk the loop, your height rises and falls. Somewhere there's a highest point on the trail. Finding it is called a constrained maximum, and it's one of the most useful ideas in this course."
+                    },
+                    {
+                      "t": 28.7,
+                      "title": "Where contours touch",
+                      "text": "Let's look down from above. The rings are contour lines of the hill: each one is a fixed height. And this circle is the trail. Watch the hiker. While the trail is crossing the contour lines, the hiker is still climbing, or still descending. So that can't be the highest point. The highest point comes exactly where the trail stops crossing, and just touches a contour line. There, the two curves are tangent. And when two curves are tangent, their gradient arrows, which stand perpendicular to each curve, point along the same line. So the gradient of f is a multiple of the gradient of phi. Written out: f x plus lambda phi x equals zero, f y plus lambda phi y equals zero, and of course we must stay on the trail, phi equals zero. That multiple, lambda, is Lagrange's multiplier."
+                    },
+                    {
+                      "t": 83.6,
+                      "title": "The recipe",
+                      "text": "This is exactly the recipe in your notes. Build the auxiliary function F equals f plus lambda phi. Set its partial derivatives to zero: with respect to x, y and z, which gives the tangency conditions. And with respect to lambda, which just gives back the constraint. A handy way to write it is f x over phi x equals f y over phi y equals f z over phi z, all equal to minus lambda. Just be careful never to divide by something that could be zero."
+                    },
+                    {
+                      "t": 117.1,
+                      "title": "Example one",
+                      "text": "The first example from your notes: maximise x to the m, y to the n, z to the p, given that x plus y plus z equals a. The three conditions give m over x equals n over y equals p over z. Now a neat trick: when fractions are equal, they also equal the sum of the tops over the sum of the bottoms. That's m plus n plus p, over a. So x equals a m over m plus n plus p, and similarly for y and z. Substituting gives the maximum value in your notes. Let's test it: with m, n, p equal to one, two, three, and a equal to six, the best point is one, two, three, and the maximum is one hundred and eight. Move along the plane in any direction, and the value drops."
+                    },
+                    {
+                      "t": 169.4,
+                      "title": "Example two, corrected",
+                      "text": "The second example asks for the nearest and farthest points of a sphere of radius two from the point three, four, twelve. The Lagrange conditions say x minus three plus lambda x equals zero, and similarly for y and z. So the point on the sphere is three, four, twelve divided by one plus lambda. That's a point on the line through the centre and our point. Putting it on the sphere: thirteen over the size of one plus lambda equals two. So one plus lambda is plus or minus thirteen over two, and lambda is eleven over two, or minus fifteen over two. The distances come out as eleven and fifteen. But your notes say twelve and fourteen. That's an arithmetic slip, and geometry confirms it: the point is thirteen from the centre, and the radius is two. So the nearest distance is thirteen minus two, eleven, and the farthest is thirteen plus two, fifteen."
+                    },
+                    {
+                      "t": 231.2,
+                      "title": "Exam traps",
+                      "text": "A few exam traps. First, Lagrange's method finds candidates. It doesn't tell you which is a maximum and which a minimum. Decide by comparing the values, or from the geometry. Second, watch for plus and minus signs when you take square roots. That's exactly what went wrong in the notes. Third, don't divide by something that might be zero. And whenever you can, sanity check your answer with a picture."
+                    },
+                    {
+                      "t": 259.5,
+                      "title": "The payoff",
+                      "text": "Back on the hill. The hiker reaches the highest point on the trail, exactly where the trail kisses a contour line. That's the whole idea: at a constrained maximum or minimum, the constraint curve is tangent to a level curve of f, so their gradients line up. Build F equals f plus lambda phi, set every partial derivative to zero, solve, and then compare the candidates."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "videos": [
+                {
+                  "number": "2.1",
+                  "slug": "2-1-complementary-function",
+                  "title": "Linear ODEs and the complementary function",
+                  "short": "Complementary function",
+                  "duration": 370.2,
+                  "media": "/media/pes-university/ue26ma141a/2.1",
+                  "art": {
+                    "width": 880,
+                    "height": 620
+                  },
+                  "still": 179,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The function that copies itself",
+                      "text": "Here's a question that unlocks this entire unit. Which function, when you differentiate it, just gets multiplied by a number? Watch e to the m x. Its derivative is m times e to the m x. Differentiate again: m squared times e to the m x. Every derivative is just a scaled copy of the original. And that one property is magic, because it turns differential equations, which are calculus, into ordinary algebra."
+                    },
+                    {
+                      "t": 30.7,
+                      "title": "Linearity",
+                      "text": "First, what kind of equations are we solving? Linear equations with constant coefficients: y and its derivatives appear only to the first power, never multiplied together, and every coefficient is a constant. These equations have a superpower. If y one and y two are both solutions of the equation equal to zero, then so is c one y one plus c two y two. You can scale and add solutions freely. That's why the complete solution splits into two parts: the complementary function, which solves the equation with zero on the right, plus a particular integral, which handles the right hand side. This video is all about the complementary function."
+                    },
+                    {
+                      "t": 74.4,
+                      "title": "The operator D",
+                      "text": "Let's write D for d by d x. Then y double prime minus y prime minus six y becomes D squared minus D minus six, acting on y. And here's the beautiful part: this polynomial in D factorises like ordinary algebra, into D minus three times D plus two. Now try y equals e to the m x. Every D just becomes an m. So the equation becomes m squared minus m minus six, times e to the m x, equals zero. Since e to the m x is never zero, we need m squared minus m minus six equals zero. That's the auxiliary equation, and its roots tell us everything."
+                    },
+                    {
+                      "t": 118.9,
+                      "title": "Case one: distinct real roots",
+                      "text": "Here the roots are three and minus two: real and different. Each root gives its own exponential. So y equals A e to the three x, plus B e to the minus two x. A positive root gives a solution that grows. A negative root gives one that decays. Now an initial value problem from your notes. Four y double prime minus eight y prime plus three y equals zero, with y of zero equal to one, and y prime of zero equal to three. The auxiliary equation four m squared minus eight m plus three has roots one half and three halves. So y equals A e to the three x over two, plus B e to the x over two. The initial conditions give A plus B equals one, and three A over two plus B over two equals three. Solving, A is five halves, and B is minus three halves."
+                    },
+                    {
+                      "t": 179.3,
+                      "title": "Case two: repeated roots",
+                      "text": "Now take four y double prime plus four y prime plus y. The auxiliary equation is two m plus one, all squared. The root minus one half appears twice. But two copies of the same exponential only give one constant, and a second order equation needs two. So where does the second solution come from? Here's the intuition. Take two different roots, m one and m two, and the combination e to the m one x minus e to the m two x, over m one minus m two. That's a valid solution. Now slide the roots together. As they merge, this combination becomes the derivative of e to the m x with respect to m: x times e to the m x. That's where the extra x comes from. So the solution is A plus B x, times e to the minus x over two. For the initial value problem y double prime plus six y prime plus nine y equals zero, with y of zero equal to two and y prime of zero equal to three, the root minus three is repeated, and the conditions give A equals two, B equals nine. So y equals two plus nine x, times e to the minus three x."
+                    },
+                    {
+                      "t": 254.8,
+                      "title": "Case three: complex roots",
+                      "text": "For y double prime plus two y prime plus two y, the auxiliary equation gives m equals minus one plus or minus i. Complex roots! Using Euler's formula, e to the i theta equals cos theta plus i sin theta, the two complex exponentials combine into real functions. For roots alpha plus or minus i beta, the solution is e to the alpha x, times A cos beta x plus B sin beta x. Look at the roots in the complex plane. The real part, alpha, sets the envelope: growth or decay. The imaginary part, beta, sets how fast it oscillates. Here, alpha is minus one, so the wave dies away. One more initial value problem: y double prime plus four y prime plus thirteen y equals zero, with y of zero equal to zero and y prime of zero equal to one. The roots are minus two plus or minus three i. y of zero equals zero forces A equals zero, and y prime of zero gives three B equals one. So y equals e to the minus two x, sin three x, over three."
+                    },
+                    {
+                      "t": 329.7,
+                      "title": "Summary and exam traps",
+                      "text": "And if a complex pair is repeated, the same x trick applies: the constants become linear in x. So here's the whole story. Distinct real roots: a sum of exponentials. Repeated roots: multiply by x for each repeat. Complex roots alpha plus or minus i beta: e to the alpha x times cos and sin of beta x. And three classic exam traps. An n th order equation needs exactly n constants. Repeated roots need that extra x. And for complex roots, the exponential uses the real part alpha, never the imaginary part beta."
+                    }
+                  ]
+                },
+                {
+                  "number": "2.2",
+                  "slug": "2-2-particular-integral-i",
+                  "title": "Particular integral I",
+                  "duration": 351.6,
+                  "media": "/media/pes-university/ue26ma141a/2.2",
+                  "art": {
+                    "width": 1000,
+                    "height": 594
+                  },
+                  "still": 30,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The swing that never stops growing",
+                      "text": "Push a child on a swing at a random rhythm, and the swing just jiggles a little. But push in time with the swing's own natural rhythm, and each push adds to the last. The swings get bigger, and bigger, and bigger. That's resonance. Here it is in maths: y double prime plus y equals cos omega x. For most values of omega, the response is cos omega x over one minus omega squared. As omega gets close to one, that amplitude explodes. And at omega equal to one exactly, the formula divides by zero. So what is the answer then? By the end of this video, you'll compute it yourself."
+                    },
+                    {
+                      "t": 42.7,
+                      "title": "The inverse operator",
+                      "text": "To find a particular integral of f of D y equals X, we write y equals one over f of D, acting on X. Think of it as undoing f of D: it's the function which f of D turns into X. The simplest case is one over D, which just means integrate. And one over D minus a, acting on X, equals e to the a x, times the integral of e to the minus a x times X. Every rule in this video comes from these ideas."
+                    },
+                    {
+                      "t": 75.6,
+                      "title": "Case one: X = e^{ax}",
+                      "text": "When X is an exponential, life is easy. Remember that D acting on e to the a x just gives a times e to the a x. So f of D acting on e to the a x is f of a times e to the a x. Flip that around, and one over f of D acting on e to the a x is e to the a x over f of a. Just replace D by a. For example, D squared plus five D plus six, acting on y, equals e to the x. Put D equals one: one plus five plus six is twelve. So the particular integral is e to the x over twelve. But if f of a is zero, this fails. Then multiply by x and differentiate f: the answer is x e to the a x over f prime of a. And if f prime of a is also zero, use x squared over f double prime of a.",
+                      "spoken": "Case one: X equals e to the a x"
+                    },
+                    {
+                      "t": 132,
+                      "title": "A notes example, corrected",
+                      "text": "Here's an example from your notes: D plus two, times D minus one squared, acting on y, equals e to the two x plus two sinh x. First, write two sinh x as e to the x minus e to the minus x. Now take each term. For e to the two x, f of two is four times one, which is four, so we get e to the two x over four. For e to the x, f of one is zero, and so is f prime of one, because one is a double root. So we go to f double prime of one, which is six, giving x squared e to the x over six. For e to the minus x, f of minus one is four, and don't forget the minus sign: minus e to the minus x over four. Careful: your notes' final line says e to the two x over nine, and a plus sign on the last term. Both are slips. The correct answer is e to the two x over four, plus x squared e to the x over six, minus e to the minus x over four."
+                    },
+                    {
+                      "t": 198.5,
+                      "title": "Case two: sines and cosines",
+                      "text": "For sines and cosines, the trick is that D squared acting on sin of a x plus b just gives minus a squared times the same sine. So wherever D squared appears, replace it with minus a squared. Example: D cubed plus one, acting on y, equals cos of two x minus one. Write D cubed as D times D squared, and replace D squared by minus four. That leaves one over one minus four D. Now multiply top and bottom by one plus four D, so that the bottom becomes one minus sixteen D squared, which is one plus sixty four, or sixty five. So the answer is one over sixty five, times one plus four D, acting on cos of two x minus one. Which gives cos of two x minus one, minus eight sin of two x minus one, all over sixty five."
+                    },
+                    {
+                      "t": 255.2,
+                      "title": "When it fails: resonance",
+                      "text": "And if replacing D squared by minus a squared makes the denominator zero? Exactly like before: multiply by x, and differentiate the denominator with respect to D. Your notes' example: D cubed plus four D, acting on y, equals sin two x. Putting D squared equal to minus four makes D squared plus four zero. So we use x times one over three D squared plus four, and three times minus four plus four is minus eight. The answer is minus x sin two x over eight. Now back to our swing. D squared plus one, acting on y, equals cos x. The denominator vanishes at D squared equals minus one, so we multiply by x and differentiate: x times one over two D, acting on cos x. That's x over two times the integral of cos x: x sin x over two. That factor of x is the resonance! The amplitude grows forever, exactly like the swing."
+                    },
+                    {
+                      "t": 317.1,
+                      "title": "Summary",
+                      "text": "To summarise. For e to the a x, replace D by a. If that gives zero, multiply by x and use f prime of a. For sin or cos of a x plus b, replace D squared by minus a squared. If that gives zero, multiply by x and differentiate the denominator. And three exam traps: always check for zero before dividing, split sinh and cosh into exponentials and keep their signs, and only ever replace D squared, never D on its own."
+                    }
+                  ]
+                },
+                {
+                  "number": "2.3",
+                  "slug": "2-3-particular-integral-ii",
+                  "title": "Particular integral II",
+                  "duration": 346.6,
+                  "media": "/media/pes-university/ue26ma141a/2.3",
+                  "art": {
+                    "width": 620,
+                    "height": 320
+                  },
+                  "still": 30,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "An infinite series that stops",
+                      "text": "Here's something strange. To solve D squared plus D, acting on y, equals x squared plus two x plus four, we need one over one plus D. And one over one plus something is a geometric series: one minus D plus D squared minus D cubed, forever. An infinite series of operators. That sounds hopeless. But watch what happens when it acts on a polynomial. D cubed of x squared is zero. So is every term after it. The infinite series simply stops. And that's the whole trick for polynomials."
+                    },
+                    {
+                      "t": 37.1,
+                      "title": "Case three: X is a polynomial",
+                      "text": "So here's the method. When X is x to the m, expand one over f of D in ascending powers of D, but only up to D to the m, because every higher derivative vanishes. In our example, one over D times one plus D. Expand one over one plus D as one minus D plus D squared. Acting on x squared plus two x plus four: subtract the first derivative, two x plus two, and add the second derivative, two. That leaves x squared plus four. Finally, one over D means integrate: x cubed over three, plus four x."
+                    },
+                    {
+                      "t": 78,
+                      "title": "Case four: the shift rule",
+                      "text": "Next, when X is e to the a x times some function V. Here's the key fact. D of e to the a x times u equals e to the a x times D plus a, acting on u. The exponential slides out to the front, and every D becomes D plus a. So one over f of D, acting on e to the a x V, equals e to the a x, times one over f of D plus a, acting on V. Your notes' example: D squared minus two D plus four, acting on y, equals e to the x cos x. Shift D to D plus one: the operator becomes D squared plus three. Now cos x is a cosine case, so replace D squared by minus one. Minus one plus three is two. So the particular integral is e to the x cos x over two. Your notes write one plus three, which gives a quarter. That's a slip: the correct answer is e to the x cos x over two."
+                    },
+                    {
+                      "t": 144.4,
+                      "title": "Case five: any other function",
+                      "text": "And when X is something else entirely, like sec a x? Factorise f of D, split one over f of D into partial fractions, and use the rule from last video: one over D minus alpha, acting on X, equals e to the alpha x times the integral of e to the minus alpha x times X. For y double prime plus a squared y equals sec a x, the operator is D minus i a times D plus i a. The partial fractions give one over two i a, times one over D minus i a, minus one over D plus i a. Each piece is an integral. And after the algebra, everything combines into something real: x sin a x over a, plus cos a x log cos a x over a squared."
+                    },
+                    {
+                      "t": 195.9,
+                      "title": "The working rule, in action",
+                      "text": "Now let's put it all together with the working rule. Step one: the complementary function. Step two: the particular integral. Step three: add them. Exercise one: y double prime minus three y prime plus two y equals x e to the three x plus sin two x. The auxiliary equation has roots one and two, so the complementary function is c one e to the x plus c two e to the two x. For x e to the three x, shift D to D plus three. That gives one over D squared plus three D plus two, acting on x, which is a half times x minus three halves. So that part is e to the three x times x over two minus three quarters. For sin two x, replace D squared by minus four, and rationalise. That part is three cos two x minus sin two x, over twenty. Add everything up for the complete solution."
+                    },
+                    {
+                      "t": 257.1,
+                      "title": "Exercises two and three",
+                      "text": "Your notes have two longer exercises. In exercise two, D squared plus one, all squared, acting on y, equals x squared cos x. Here the roots plus or minus i are repeated, so the complementary function has x terms. The particular integral uses the real part of e to the i x, and the shift rule. The answer is four x cubed sin x, minus x squared times x squared minus nine, times cos x, all over forty eight. In exercise three, D minus two squared acting on y equals eight x squared e to the two x sin two x. The shift rule turns D minus two into D, so we just integrate twice. One intermediate line in your notes is wrong, but the final answer is correct: e to the two x, times three minus two x squared, sin two x, minus four x cos two x."
+                    },
+                    {
+                      "t": 315.3,
+                      "title": "Summary",
+                      "text": "So here are all five cases for the particular integral. e to the a x: replace D by a. Sines and cosines: replace D squared by minus a squared. Polynomials: expand one over f of D, and stop at D to the m. e to the a x times V: shift D to D plus a. Anything else: partial fractions and integrate. And in every case, check for a zero denominator, and multiply by x if you find one."
+                    }
+                  ]
+                },
+                {
+                  "number": "2.4",
+                  "slug": "2-4-cauchy-and-legendre",
+                  "title": "Cauchy and Legendre equations",
+                  "short": "Cauchy and Legendre",
+                  "duration": 391.2,
+                  "media": "/media/pes-university/ue26ma141a/2.4",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 14,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The wave that slows down",
+                      "text": "Here's a strange looking wave. y equals cos of four log x. Near zero, its wiggles crowd together, infinitely many of them. But as x grows, each wiggle is wider than the last. The wave keeps slowing down. Which differential equation has a solution like this? It's x squared y double prime, plus x y prime, plus sixteen y, equals zero. And here's the secret. Stretch the x axis with a logarithm, so that z equals log x. The wave straightens out into a perfectly ordinary cos four z. By the end of this video, you'll see exactly why."
+                    },
+                    {
+                      "t": 40.8,
+                      "title": "Why x^{m}",
+                      "text": "Equations like this, where each derivative of order k is multiplied by x to the k, are called Cauchy's homogeneous linear equations. The coefficients aren't constant, so our e to the m x method breaks down. But try y equals x to the m instead. x times y prime is m x to the m. x squared times y double prime is m times m minus one, x to the m. Every term is just a multiple of x to the m, exactly the copying property that made e to the m x work. And that's no coincidence, because x to the m equals e to the m log x. That suggests the substitution x equals e to the z, or z equals log x.",
+                      "spoken": "Why x to the m"
+                    },
+                    {
+                      "t": 88.3,
+                      "title": "Converting to constant coefficients",
+                      "text": "Let's do it. With z equals log x, d z by d x is one over x. So d y by d x equals one over x, times d y by d z. Multiply by x: x d y by d x is just D y, where D now means d by d z. Differentiate once more, using the product rule, and you get x squared y double prime equals D squared y minus D y, which is D times D minus one, acting on y. And the pattern continues: x cubed y triple prime is D times D minus one times D minus two. Each factor steps down by one. A very common mistake is writing x squared y double prime as D squared y. It's D times D minus one. One condition: log x needs x positive. For negative x, use x equals minus e to the z instead."
+                    },
+                    {
+                      "t": 146.9,
+                      "title": "Example one",
+                      "text": "First example from your notes. x cubed y triple prime, plus two x squared y double prime, plus two y, equals ten times x plus one over x. Substitute: D times D minus one times D minus two, plus two D times D minus one, plus two. That simplifies to D cubed minus D squared plus two. And the right side becomes ten times e to the z plus e to the minus z. The auxiliary equation factors as m plus one times m squared minus two m plus two, with roots minus one and one plus or minus i. So the complementary function is c one over x, plus x times c two cos log x plus c three sin log x. There's our slowing wave again. For the particular integral, e to the z gives five e to the z. But for e to the minus z, the denominator is zero, because minus one is a root. So multiply by z, and differentiate the denominator: that gives two z e to the minus z. Your notes drop the z in that line, but the final answer is right: five x, plus two log x over x."
+                    },
+                    {
+                      "t": 221.5,
+                      "title": "Example two",
+                      "text": "Second example. x squared y double prime minus x y prime minus three y equals x squared log x. Substituting gives D squared minus two D minus three, acting on y, equals z e to the two z. The roots are three and minus one, so the complementary function is c one x cubed plus c two over x. The right side is e to the two z times z, so use the shift rule from the last video: D becomes D plus two, and the operator becomes D squared plus two D minus three. Expand one over that in powers of D, and act on z: minus a third, times z plus two thirds. So the particular integral is minus x squared over three, times log x plus two thirds."
+                    },
+                    {
+                      "t": 275.9,
+                      "title": "Legendre's equation",
+                      "text": "Legendre's equation is the same idea, with a plus b x in place of x. Substitute a plus b x equals e to the z. Now each derivative brings out a factor of b: a plus b x, times y prime, is b D y. And a plus b x squared, times y double prime, is b squared D times D minus one. Don't forget those powers of b. Your notes' example: three x plus two squared y double prime, plus three times three x plus two y prime, minus thirty six y, equals three x squared plus four x plus one. Here b is three, so the left side becomes nine times D squared minus four. On the right, write x as e to the z minus two, over three. Everything simplifies to e to the two z minus one, over three. The complementary function is c one times three x plus two squared, plus c two times three x plus two to the minus two. And since two is a root, we hit a zero denominator again. The particular integral is one over a hundred and eight, times three x plus two squared log of three x plus two, plus one."
+                    },
+                    {
+                      "t": 352.9,
+                      "title": "Summary",
+                      "text": "So back to our slowing wave. cos of four log x is just cos four z, viewed on a stretched axis. And that's the whole method. Spot the type: x to the k, or a plus b x to the k, multiplying the k th derivative. Substitute x equals e to the z. Solve the constant coefficient equation. Then put z equals log x back. And the exam traps: use D times D minus one, never D squared. Include the powers of b for Legendre. Rewrite the right side entirely in z. And watch for zero denominators."
+                    }
+                  ]
+                },
+                {
+                  "number": "2.5",
+                  "slug": "2-5-lcr-circuits",
+                  "title": "LCR, LR and CR circuits",
+                  "short": "LCR circuits",
+                  "duration": 340.9,
+                  "media": "/media/pes-university/ue26ma141a/2.5",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 25,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Electricity that swings",
+                      "text": "Here's a circuit with three parts: an inductor, a resistor, and a capacitor. Charge the capacitor, close the switch, and watch. The charge doesn't just drain away. It flows out, overshoots, and piles up on the other plate. Then it flows back. Plus becomes minus, and minus becomes plus, again and again, slowly dying out. But nothing here moves or bends. There's no mass and no spring. So why does electric charge swing back and forth like a pendulum?"
+                    },
+                    {
+                      "t": 33.3,
+                      "title": "Three voltage drops",
+                      "text": "To answer that, look at the voltage drop across each element. Across a resistor, Ohm's law gives R times i. Across an inductor, Faraday's law gives L times d i by d t. And across a capacitor, the drop is q over C, where q is the charge on it. These are linked because current is the rate of flow of charge: i equals d q by d t. Now think about what each part does. The inductor resists any change in current, so it behaves like inertia. The resistor turns energy into heat, like friction. And the capacitor pushes charge back, harder the more it holds, just like a spring with stiffness one over C. Inertia plus a spring: that's exactly what makes things oscillate."
+                    },
+                    {
+                      "t": 80.1,
+                      "title": "Kirchhoff's voltage law",
+                      "text": "Kirchhoff's voltage law says the drops around a closed loop add up to the applied voltage E. So L d i by d t, plus R i, plus q over C, equals E. Now replace i by d q by d t. That gives the charge equation: L q double prime, plus R q prime, plus q over C, equals E. Or differentiate instead, and use d q by d t equals i, to get an equation for the current: L i double prime, plus R i prime, plus i over C, equals d E by d t. Two special cases. With no capacitor, an L R circuit gives L d i by d t plus R i equals E, which is only first order. With no inductor, a C R circuit gives R d i by d t plus i over C equals d E by d t."
+                    },
+                    {
+                      "t": 137.4,
+                      "title": "The problem",
+                      "text": "Here's the problem from your notes. A resistor of ten ohms, an inductor of two henries, a capacitor of zero point zero one farads, and a voltage fifty sin five t. Substitute into the charge equation. Careful with the capacitor: one over zero point zero one is a hundred. So two q double prime, plus ten q prime, plus a hundred q, equals fifty sin five t. Divide the auxiliary equation by two: m squared plus five m plus fifty equals zero. The roots are minus five halves, plus or minus five root seven over two, times i. Complex roots, so the complementary function is a decaying oscillation: e to the minus five t over two, times C one cos five root seven t over two, plus C two sin five root seven t over two. This happens because R squared is less than four L over C. A hundred is less than eight hundred, so the circuit is underdamped."
+                    },
+                    {
+                      "t": 201.8,
+                      "title": "The particular integral, two ways",
+                      "text": "Now the particular integral. Your notes guess q equals A sin five t plus B cos five t, substitute, and match coefficients. The sine terms give A minus B equals one. The cosine terms give A plus B equals zero. So A is a half and B is minus a half. The working in your notes has some leftover drafting lines, but the algebra is right. There's a faster way, from video two point two. Replace D squared by minus twenty five. The operator becomes fifty plus ten D. Rationalise: multiply top and bottom by five minus D. That gives the same answer in three lines: a half, times sin five t minus cos five t."
+                    },
+                    {
+                      "t": 249.5,
+                      "title": "Initial conditions and the steady state",
+                      "text": "Initially, the charge and the current are both zero. Since current is q prime, that means q of zero and q prime of zero are both zero. Put t equals zero: C one minus a half equals zero, so C one is a half. Differentiate and set q prime of zero to zero: five root seven over two times C two, minus five over two times C one, plus five over two, equals zero. That gives C two equals minus one over two root seven. Now look at the graph. The decaying part, the transient, dies away in under two seconds. After that, the charge just follows the steady state, one over root two times sin of five t minus pi over four. The circuit forgets how it started, and keeps time with the source."
+                    },
+                    {
+                      "t": 300.5,
+                      "title": "Summary",
+                      "text": "So that's why charge swings: the inductor gives it inertia, and the capacitor acts as a spring. Here's the summary. The voltage drops are R i, L d i by d t, and q over C. Kirchhoff's law gives L q double prime plus R q prime plus q over C equals E. And the exam traps: one over C, not C. An initial current is a condition on q prime. Pick the charge or the current equation to match the question. And an L R circuit is only first order. Next time, we'll hang a mass on a spring, and discover it obeys exactly the same equation."
+                    }
+                  ]
+                },
+                {
+                  "number": "2.6",
+                  "slug": "2-6-spring-oscillations",
+                  "title": "Oscillations of a spring",
+                  "short": "Spring oscillations",
+                  "duration": 335.4,
+                  "media": "/media/pes-university/ue26ma141a/2.6",
+                  "art": {
+                    "width": 1000,
+                    "height": 594
+                  },
+                  "still": 140.4,
+                  "added": "2026-11-11",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Two systems, one motion",
+                      "text": "Last time, we ended with a promise. Here's a mass hanging on a spring, and next to it, the circuit from the last video. Pull the mass down and let go. Charge the capacitor and close the switch. Now watch the graphs. The position of the mass, and the charge on the capacitor, trace exactly the same fading wave. One is metal and gravity. The other is electrons in a wire. So why on earth do they move identically?"
+                    },
+                    {
+                      "t": 28.8,
+                      "title": "Newton's second law",
+                      "text": "Let's find the equation for the spring. Hang the mass, and the spring stretches by e, until it comes to rest. At that point, the spring's pull balances the weight: k e equals m g. Now measure the displacement x from this rest position, with downward as positive. Four forces act on the mass. Its weight, m g. The spring force, minus k times x plus e. A damping force, minus c x dot, which opposes the motion. And any external force, F of t. Newton's second law gives m x double dot equals the sum of these forces. And since k e equals m g, gravity cancels out completely. We're left with m x double dot, plus c x dot, plus k x, equals F of t. Now put it next to the circuit equation. Mass matches inductance. Damping matches resistance. Stiffness matches one over C. Force matches voltage. It's the same equation, so it has the same solutions."
+                    },
+                    {
+                      "t": 93.9,
+                      "title": "Simple harmonic motion",
+                      "text": "Start with the simplest case: no damping and no external force. Then m x double dot plus k x equals zero, or x double dot plus omega squared x equals zero, where omega squared is k over m. The roots are plus or minus i omega, so x equals c one cos omega t plus c two sin omega t. It's often neater to write this as a single wave: A cos of omega t plus phi. The amplitude A is root c one squared plus c two squared, and tan phi is minus c two over c one. The period is two pi over omega, which is two pi root m over k. So a heavier mass swings more slowly, and a stiffer spring swings faster. The frequency is one over the period."
+                    },
+                    {
+                      "t": 147.9,
+                      "title": "Damping",
+                      "text": "Now add damping, but still no external force. The auxiliary equation is m lambda squared plus c lambda plus k equals zero, and these are exactly the three cases from video two point one. If c squared is greater than four m k, the roots are real and distinct. The mass creeps back without oscillating. That's overdamped. If c squared equals four m k, the root is repeated. The mass returns as fast as possible without overshooting. That's critically damped. And if c squared is less than four m k, the roots are complex, and the mass oscillates inside a decaying envelope. That's underdamped."
+                    },
+                    {
+                      "t": 190.5,
+                      "title": "The example",
+                      "text": "Here's the example from your notes. A one kilogram mass, a spring constant of four, a damping constant of two, and an external force ten cos three t. So x double dot plus two x dot plus four x equals ten cos three t. The auxiliary equation m squared plus two m plus four equals zero has roots minus one plus or minus i root three. So the complementary function is e to the minus t, times C one cos root three t plus C two sin root three t. Check the damping: c squared is four, and four m k is sixteen, so the system is underdamped."
+                    },
+                    {
+                      "t": 233.3,
+                      "title": "The steady state",
+                      "text": "For the particular integral, your notes try A cos three t plus B sin three t. Matching coefficients gives minus five A plus six B equals ten, and minus six A minus five B equals zero. So A is minus fifty over sixty one, and B is sixty over sixty one. The operator method agrees: replace D squared by minus nine, and rationalise. Now watch the motion, starting from rest. At first, the mass wobbles at its own frequency, root three. But that transient dies away. Then it settles into the steady state, oscillating at the forcing frequency, three, with amplitude ten over root sixty one, about one point two eight. A forced, damped system always ends up dancing to the rhythm of the force."
+                    },
+                    {
+                      "t": 287.4,
+                      "title": "Summary",
+                      "text": "So that's why the spring and the circuit move together: they obey the same equation. m x double dot plus c x dot plus k x equals F. With no damping, it's simple harmonic motion, with omega equal to root k over m, and period two pi over omega. Damping gives three cases, decided by c squared compared with four m k. And forcing leaves a steady state at the forcing frequency. The exam traps: omega is root k over m, not k over m. Measure x from the rest position, so gravity cancels. And remember the resonance from video two point two: with no damping, forcing at the natural frequency makes the amplitude grow without limit. And that completes unit two."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

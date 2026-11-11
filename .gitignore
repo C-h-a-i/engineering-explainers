@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.local
+secrets.*
+credentials.*
+*.pem
+*.key
+*.mp4
+.DS_Store

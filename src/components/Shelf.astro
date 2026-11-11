@@ -1,0 +1,18 @@
+---
+import Deck from './Deck.astro';
+import type { College } from '../lib/library';
+
+interface Props { colleges: College[]; heading?: string }
+const { colleges, heading = 'Colleges' } = Astro.props;
+---
+<div class="shelf">
+  <h1 class="shelf__h">{heading}</h1>
+  {colleges.map((college) => (
+    <section class="shelf__college" aria-labelledby={`college-${college.slug}`}>
+      <h2 id={`college-${college.slug}`}><a href={college.href}>{college.name}</a></h2>
+      <ul class="shelf__decks" role="list">
+        {college.courses.map((course) => <li><Deck course={course} /></li>)}
+      </ul>
+    </section>
+  ))}
+</div>

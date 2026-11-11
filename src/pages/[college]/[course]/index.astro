@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Album from '../../../components/Album.astro';
+import { courses } from '../../../lib/library';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { college: course.college.slug, course: course.slug }, props: { course } }));
+}
+const { course } = Astro.props;
+---
+<Base
+  title={`${course.code} · ${course.college.name}`}
+  description={`Animated explainers for ${course.code} at ${course.college.name}, unit by unit.`}
+  crumbs={[{ label: course.college.name, href: course.college.href }, { label: course.code }]}
+>
+  <h1 class="sr-only">{course.code}{course.title ? `: ${course.title}` : ''}, {course.college.name}</h1>
+  <Album course={course} />
+</Base>

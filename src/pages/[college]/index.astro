@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shelf from '../../components/Shelf.astro';
+import { colleges } from '../../lib/library';
+
+export function getStaticPaths() {
+  return colleges.map((college) => ({ params: { college: college.slug }, props: { college } }));
+}
+const { college } = Astro.props;
+---
+<Base title={college.name} crumbs={[{ label: college.name }]}>
+  <Shelf colleges={[college]} heading={college.name} />
+</Base>

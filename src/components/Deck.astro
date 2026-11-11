@@ -1,0 +1,30 @@
+---
+import { plural, total, type Course } from '../lib/library';
+
+interface Props { course: Course }
+const { course } = Astro.props;
+const top = course.videos[0];
+const under = course.videos.slice(1, 3);
+---
+<a class="deck" href={course.href} aria-label={`${course.code}${course.title ? `, ${course.title}` : ''}: ${plural(course.videos.length, 'video')}`}>
+  <span class="deck__stack" aria-hidden="true">
+    {under.map((v, i) => (
+      <span class="card deck__under" style={`--band:${v.colour};--fan:${i === 0 ? 9 : -8}deg`}>
+        <span class="card__band"><span class="card__num">{v.number}</span></span>
+        <span class="card__art"><img src={`${v.media}/art.jpg`} alt="" width={v.art.width} height={v.art.height} loading="lazy" decoding="async" /></span>
+      </span>
+    ))}
+    {top && (
+      <span class="card deck__top" style={`--band:${top.colour}`}>
+        <span class="card__band"><span class="card__num">{top.number}</span></span>
+        <span class="card__art"><img src={`${top.media}/art.jpg`} alt="" width={top.art.width} height={top.art.height} loading="lazy" decoding="async" /></span>
+        <span class="card__title">{top.short ?? top.title}</span>
+      </span>
+    )}
+  </span>
+  <span class="deck__label">
+    <span class="deck__code">{course.code}</span>
+    {course.title && <span class="deck__title">{course.title}</span>}
+    <span class="deck__meta">{plural(course.units.length, 'unit')} · {plural(course.videos.length, 'card')} · {total(course.duration)}</span>
+  </span>
+</a>

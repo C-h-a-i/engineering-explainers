@@ -1,0 +1,47 @@
+---
+import { clock, spoken, plural, type Video } from '../lib/library';
+
+interface Props { video: Video; index?: number; pulled?: boolean; note?: string }
+const { video: v, index = 0, pulled = false, note } = Astro.props;
+// Cards sit a little crooked, as if set down by hand.
+const tilt = (((index * 37) % 7) - 3) * 0.35;
+---
+<li class="slot" data-slot data-seat data-id={v.id} data-pulled={pulled ? '' : undefined} style={`--i:${index}`}>
+  <span class="slot__ghost" aria-hidden={note ? undefined : 'true'}>
+    <span class="slot__num">{v.number}</span>
+    {note && <span class="slot__note">{note}</span>}
+  </span>
+  <a
+    class="card"
+    href={v.href}
+    data-card
+    data-id={v.id}
+    data-vt={v.vt}
+    data-number={v.number}
+    data-title={v.title}
+    data-unit={v.unitLabel}
+    data-long={spoken(v.duration)}
+    data-scenes={v.chapters.length ? plural(v.chapters.length, 'scene') : ''}
+    data-art={`${v.media}/art.jpg`}
+    data-art-w={v.art.width}
+    data-art-h={v.art.height}
+    data-preview={`${v.media}/preview.mp4`}
+    data-band={v.colour}
+    aria-label={`${v.number} ${v.title}, ${spoken(v.duration)}`}
+    style={`--band:${v.colour};--tilt:${tilt}deg`}
+  >
+    <span class="card__band">
+      <span class="card__num">{v.number}</span>
+      <span class="card__tick" data-tick hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sr-only">Watched</span>
+      </span>
+    </span>
+    <span class="card__art" style={`view-transition-name:${v.vt}`}>
+      <img src={`${v.media}/art.jpg`} alt="" width={v.art.width} height={v.art.height} loading="lazy" decoding="async" />
+    </span>
+    <span class="card__title">{v.short ?? v.title}</span>
+    <span class="card__foot"><span>{clock(v.duration)}</span></span>
+    <span class="card__glare" aria-hidden="true"></span>
+  </a>
+</li>

@@ -1,0 +1,22 @@
+{
+  "root": "../..",
+  "defaults": {"college": "PES University", "course": "UE26MA141A"},
+  "videos": [
+    {"file": "math-1.1.mp4", "unit": 1, "number": "1.1", "title": "Limits of functions of two variables", "short": "Limits of two variables", "source": "limits_video", "scenes": {"4": "Example one: xy / (x^{2} + y^{2})", "5": "The trap: x^{3}y / (x^{6} + y^{2})"}},
+    {"file": "math-1.2.mp4", "unit": 1, "number": "1.2", "title": "Partial derivatives", "source": "partials_video"},
+    {"file": "math-1.3.mp4", "unit": 1, "number": "1.3", "title": "Second-order and mixed partial derivatives", "short": "Mixed partials", "source": "second_partials_video", "scenes": {"2": "f_{xx} and f_{yy}: concavity in each direction", "4": "Order doesn't matter: f_{xy} = f_{yx}"}},
+    {"file": "math-1.4.mp4", "unit": 1, "number": "1.4", "title": "Total derivative and chain rule", "short": "Chain rule", "source": "chain_rule_video"},
+    {"file": "math-1.5.mp4", "unit": 1, "number": "1.5", "title": "Implicit differentiation", "source": "implicit_video"},
+    {"file": "math-1.6.mp4", "unit": 1, "number": "1.6", "at": 45, "title": "Composite functions", "source": "composite_video", "crop": "80,180,720,700"},
+    {"file": "math-1.7.mp4", "unit": 1, "number": "1.7", "title": "Homogeneous functions and Euler's theorem", "short": "Euler's theorem", "source": "euler_video"},
+    {"file": "math-1.8.mp4", "unit": 1, "number": "1.8", "title": "Taylor's theorem in two variables", "short": "Taylor's theorem", "source": "taylor_video"},
+    {"file": "math-1.9.mp4", "unit": 1, "number": "1.9", "title": "Maxima and minima", "source": "maxmin_video", "scenes": {"3": "Why rt − s^{2} works"}},
+    {"file": "math-1.10.mp4", "unit": 1, "number": "1.10", "title": "Lagrange multipliers", "source": "lagrange_video"},
+    {"file": "math-2.1.mp4", "unit": 2, "number": "2.1", "title": "Linear ODEs and the complementary function", "short": "Complementary function", "source": "cf_video", "at": 179, "crop": "40,440,880,620"},
+    {"file": "math-2.2.mp4", "unit": 2, "number": "2.2", "at": 30, "title": "Particular integral I", "source": "pi1_video", "crop": "860,430,1060,630", "scenes": {"3": "Case one: X = e^{ax}"}},
+    {"file": "math-2.3.mp4", "unit": 2, "number": "2.3", "at": 30, "title": "Particular integral II", "source": "pi2_video", "crop": "500,236,620,320"},
+    {"file": "math-2.4.mp4", "unit": 2, "number": "2.4", "at": 14, "title": "Cauchy and Legendre equations", "short": "Cauchy and Legendre", "source": "cauchy_video", "scenes": {"2": "Why x^{m}"}},
+    {"file": "math-2.5.mp4", "unit": 2, "number": "2.5", "at": 25, "title": "LCR, LR and CR circuits", "short": "LCR circuits", "source": "circuit_video"},
+    {"file": "math-2.6.mp4", "unit": 2, "number": "2.6", "title": "Oscillations of a spring", "short": "Spring oscillations", "source": "spring_video", "at": 140.4, "crop": "40,470,1010,600"}
+  ]
+}

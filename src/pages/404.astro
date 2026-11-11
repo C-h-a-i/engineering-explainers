@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/library';
+---
+<Base title="Not in the album">
+  <div class="lost">
+    <h1>That card is not in the album.</h1>
+    <p>The address may be mistyped, or the video may have moved. <a href={url('/colleges/')}>Browse the colleges</a> to find it.</p>
+  </div>
+</Base>

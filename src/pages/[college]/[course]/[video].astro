@@ -1,0 +1,102 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import { clock, courses, mathHtml, mathSpoken, plural, spoken, total } from '../../../lib/library';
+
+export function getStaticPaths() {
+  return courses.flatMap((course) =>
+    course.videos.map((video, i) => ({
+      params: { college: course.college.slug, course: course.slug, video: video.slug },
+      props: { course, video, next: course.videos[i + 1] ?? null },
+    })),
+  );
+}
+const { course, video: v, next } = Astro.props;
+const unit = course.units.find((u) => u.videos.some((x) => x.id === v.id))!;
+const poster = `${v.media}/poster.jpg`;
+const ends = v.chapters.map((c, i) => (v.chapters[i + 1]?.t ?? v.duration) - c.t);
+---
+<Base
+  title={`${v.number} ${v.title}`}
+  description={`${v.title}: a ${spoken(v.duration)} animated explainer for ${course.code}, ${unit.label}.`}
+  image={poster}
+  crumbs={[{ label: course.code, href: course.href }, { label: v.number }]}
+>
+  <div class="watch" data-watch data-id={v.id} data-duration={v.duration} style={`--band:${v.colour}`}>
+    <article class="film">
+      <header class="film__band">
+        <span class="film__num">{v.number}</span>
+        <h1 class="film__title">{v.title}</h1>
+        <span class="film__unit">{unit.label}</span>
+      </header>
+      <div class="film__screen" style={`view-transition-name:${v.vt}`}>
+        <video id="film" controls playsinline preload="metadata" poster={poster} src={`${v.media}/video.mp4`}></video>
+      </div>
+      {v.chapters.length > 1 && (
+        <div class="film__strip" role="group" aria-label="Jump to a scene">
+          {v.chapters.map((c, i) => (
+            <button type="button" class:list={['seg', { 'is-now': i === 0 }]} data-seek={c.t} data-end={c.t + ends[i]} style={`flex-grow:${Math.max(ends[i], 4)}`} aria-label={`Scene ${i + 1}: ${mathSpoken(c)}, at ${clock(c.t)}`}>
+              <span class="seg__fill"></span>
+            </button>
+          ))}
+        </div>
+      )}
+      <footer class="film__foot">
+        <p class="film__stats">
+          <span>{spoken(v.duration)}</span>
+          {v.chapters.length > 0 && <span>{plural(v.chapters.length, 'scene')}</span>}
+        </p>
+        <p class="film__resume" data-resume hidden>
+          Picked up at <span data-resume-at></span>. <button type="button" data-restart>Start over</button>
+        </p>
+        <div class="speed" role="group" aria-label="Playback speed">
+          {[1, 1.25, 1.5, 2].map((r) => (
+            <button type="button" data-rate={r} aria-pressed={r === 1 ? 'true' : 'false'}>{r}×</button>
+          ))}
+        </div>
+      </footer>
+    </article>
+
+    <aside class="back" aria-labelledby="scenes-h">
+      {v.chapters.length > 0 && (
+        <header class="back__band">
+          <h2 id="scenes-h">Scenes</h2>
+          <span>{v.chapters.length}</span>
+        </header>
+        <ol class="scenes">
+          {v.chapters.map((c, i) => (
+            <li class:list={{ 'is-now': i === 0 }}>
+              <button type="button" data-seek={c.t} data-end={c.t + ends[i]} aria-label={`${i + 1}. ${mathSpoken(c)}, at ${clock(c.t)}`} aria-current={i === 0 ? 'true' : undefined}>
+                <span class="scene__n">{i + 1}</span>
+                <span class="scene__t" set:html={mathHtml(c.title)} />
+                <span class="scene__at">{clock(c.t)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+      {next && (
+        <a class="back__next" href={next.href} data-next data-id={next.id}>
+          <span class="back__next-title">Next: {next.number} {next.short ?? next.title}</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      )}
+    </aside>
+  </div>
+
+  <section class="unit unit--more" data-unit aria-labelledby="more-h">
+    <header class="unit__head">
+      <h2 id="more-h">{unit.label}{unit.title && <span class="unit__title">{unit.title}</span>}</h2>
+      <p class="unit__meta">
+        {plural(unit.videos.length, 'card')} · {total(unit.duration)}<span data-watched hidden></span> · <a href={course.href}>Whole album</a>
+      </p>
+    </header>
+    <ul class="unit__cards" role="list">
+      {unit.videos.map((x, i) => <Card video={x} index={i} pulled={x.id === v.id} note={x.id === v.id ? 'Playing' : undefined} />)}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import '../../../scripts/watch.ts';
+</script>
