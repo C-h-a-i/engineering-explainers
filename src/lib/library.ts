@@ -43,7 +43,8 @@ export interface Course {
 }
 export interface College { slug: string; name: string; href: string; courses: Course[] }
 
-export const site: { name: string } = (raw as any).site;
+// `note` is the one line under the name on the home page; leave it out of library.json to show none.
+export const site: { name: string; note?: string } = (raw as any).site;
 
 export const colleges: College[] = (raw as any).colleges.map((college: any) => {
   const collegeRef = { slug: college.slug, name: college.name, href: url(`/${college.slug}/`) };
