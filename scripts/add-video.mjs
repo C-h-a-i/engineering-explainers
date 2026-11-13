@@ -144,6 +144,14 @@ function publish(entry, root) {
   const out = join(SITE, 'public', rel);
   mkdirSync(out, { recursive: true });
 
+  // Cloudflare Pages, where the site is published, refuses any single file over 25 MiB.
+  const sizeMiB = statSync(file).size / 1024 / 1024;
+  if (sizeMiB > 25) {
+    console.warn(`warning: ${basename(file)} is ${sizeMiB.toFixed(1)} MiB. Files over 25 MiB cannot be published; "npm run deploy" will stop until it is re-encoded smaller.`);
+  } else if (sizeMiB > 22) {
+    console.warn(`note: ${basename(file)} is ${sizeMiB.toFixed(1)} MiB, close to the 25 MiB publishing limit.`);
+  }
+
   const duration = probeDuration(file);
   const still = entry.at !== undefined ? Number(entry.at) : pickStillTime(file, duration);
 

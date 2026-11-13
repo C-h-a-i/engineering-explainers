@@ -37,6 +37,8 @@ export interface Video {
 export interface Unit { number: number | string; title?: string; label: string; colour: string; videos: Video[]; duration: number }
 export interface Course {
   slug: string; code: string; title?: string; href: string; units: Unit[]; videos: Video[]; duration: number;
+  /** What the site calls the course: its title, or its code when it has no title. */
+  name: string;
   college: { slug: string; name: string; href: string };
 }
 export interface College { slug: string; name: string; href: string; courses: Course[] }
@@ -63,7 +65,7 @@ export const colleges: College[] = (raw as any).colleges.map((college: any) => {
       return { number: unit.number, title: unit.title, label, colour, videos, duration: videos.reduce((s, v) => s + v.duration, 0) };
     });
     const videos = units.flatMap((u) => u.videos);
-    return { slug: course.slug, code: course.code, title: course.title, href, units, videos, duration: videos.reduce((s, v) => s + v.duration, 0), college: collegeRef };
+    return { slug: course.slug, code: course.code, title: course.title, name: course.title || course.code, href, units, videos, duration: videos.reduce((s, v) => s + v.duration, 0), college: collegeRef };
   });
   return { ...collegeRef, courses };
 });

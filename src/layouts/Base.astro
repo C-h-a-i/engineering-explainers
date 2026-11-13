@@ -1,16 +1,33 @@
 ---
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '../styles/global.css';
-import { site, url } from '../lib/library';
+import { site, url, UNIT_COLOURS } from '../lib/library';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   crumbs?: { label: string; href?: string }[];
+  /** The home page: the site name is the page heading, centred, and there is no trail. */
+  home?: boolean;
 }
-const { title, description = 'Short animated explainers for the maths in your course, organised by college, course and unit.', image, crumbs = [] } = Astro.props;
+const { title, description = 'Short animated explainers for the maths in your course, organised by college, course and unit.', image, crumbs = [], home = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
+
+// Home writes the site's name out, letter by letter, the way the videos write an equation.
+let n = 0;
+const words = site.name.split(/\s+/).map((word, w) => ({
+  word,
+  // "Math" in the yellow the videos draw curves in; the rest in card stock.
+  ink: w === 0 ? UNIT_COLOURS[1] : 'var(--stock)',
+  letters: [...word].map((letter) => ({ letter, k: n++ })),
+}));
+// The underline is three periods of a sine wave.
+const wave = Array.from({ length: 97 }, (_, i) => {
+  const x = 4 + (i / 96) * 392;
+  const y = 14 - 8 * Math.sin((i / 96) * Math.PI * 6);
+  return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+}).join(' ');
 ---
 <!doctype html>
 <html lang="en">
@@ -26,22 +43,41 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
   </head>
   <body>
+    {home && <canvas class="field" data-field aria-hidden="true"></canvas>}
     <a class="skip" href="#main">Skip to the videos</a>
-    <header class="top">
-      <a class="top__name" href={url('/')}>{site.name}</a>
-      <nav class="top__crumbs" aria-label="Where you are">
-        <ol>
-          <li><a href={url('/colleges/')}>Colleges</a></li>
-          {crumbs.map((c) => (
-            <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+    <header class:list={['top', { 'top--home': home }]}>
+      {home ? (
+        <h1 class="write" data-write>
+          {words.map((w, wi) => (
+            <Fragment>
+              {wi > 0 && ' '}
+              <span class="write__word" style={`--ink:${w.ink}`}>
+                <span class="write__ghost">{w.word}</span>
+                <svg class="write__ink" aria-hidden="true" focusable="false"><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">{w.letters.map((l) => <tspan style={`--k:${l.k}`}>{l.letter}</tspan>)}</text></svg>
+                {wi === words.length - 1 && (
+                  <svg class="write__wave" viewBox="0 0 400 28" aria-hidden="true" focusable="false"><path d={wave} pathLength="1" style={`--k:${n}`} /></svg>
+                )}
+              </span>
+            </Fragment>
           ))}
-        </ol>
-      </nav>
+        </h1>
+      ) : (
+        <a class="top__name" href={url('/')}>{site.name}</a>
+      )}
+      {crumbs.length > 0 && (
+        <nav class="top__crumbs" aria-label="Where you are">
+          <ol>
+            {crumbs.map((c) => (
+              <li>{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="foot">
+    <footer class:list={['foot', { 'foot--home': home }]}>
       <p>{site.name}. Animated with manimGL.</p>
     </footer>
     <script is:inline>

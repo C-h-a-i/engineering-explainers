@@ -7,10 +7,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "add": "node scripts/add-video.mjs"
+    "add": "node scripts/add-video.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.0.0",
     "astro": "^7.4.10"
+  },
+  "devDependencies": {
+    "wrangler": "^4.160.1"
   }
 }

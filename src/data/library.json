@@ -10,6 +10,7 @@
         {
           "slug": "ue26ma141a",
           "code": "UE26MA141A",
+          "title": "Maths Semester 1",
           "units": [
             {
               "number": 1,
@@ -820,6 +821,11 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "vtu-colleges",
+      "name": "VTU Colleges",
+      "courses": []
     }
   ]
 }

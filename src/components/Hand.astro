@@ -1,0 +1,31 @@
+---
+// A course on the home page: a hand of its own cards, fanned.
+import { plural, total, type Course } from '../lib/library';
+
+interface Props { course: Course }
+const { course } = Astro.props;
+const all = course.videos;
+const count = Math.min(7, all.length);
+// Cards spread evenly through the course, so every unit's colour shows in the hand.
+const picks = [...new Set(Array.from({ length: count }, (_, k) => all[Math.round((k * (all.length - 1)) / Math.max(1, count - 1))]))];
+---
+<a class="hand" href={course.href} aria-label={`${course.name}: ${plural(course.videos.length, 'video')}`}>
+  <span class="hand__fan" aria-hidden="true" style={`--n:${picks.length}`}>
+    {picks.map((v, k) => (
+      <span
+        class="card hand__card"
+        style={`--band:${v.colour};--k:${k}`}
+        data-preview={k === picks.length - 1 ? `${v.media}/preview.mp4` : undefined}
+        data-hand-live={k === picks.length - 1 ? '' : undefined}
+      >
+        <span class="card__band"><span class="card__num">{v.number}</span></span>
+        <span class="card__art"><img src={`${v.media}/art.jpg`} alt="" width={v.art.width} height={v.art.height} decoding="async" /></span>
+        <span class="card__title">{v.short ?? v.title}</span>
+      </span>
+    ))}
+  </span>
+  <span class="hand__label">
+    <span class="hand__name">{course.name}</span>
+    <span class="hand__meta">{plural(course.units.length, 'unit')} · {plural(course.videos.length, 'card')} · {total(course.duration)}</span>
+  </span>
+</a>

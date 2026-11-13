@@ -1,0 +1,4 @@
+# Cloudflare Pages response headers.
+# Built CSS, JS and fonts have a fingerprint in their name, so they can be kept for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,18 +1,89 @@
 ---
 import Deck from './Deck.astro';
-import type { College } from '../lib/library';
+import Hand from './Hand.astro';
+import { UNIT_COLOURS, type College } from '../lib/library';
 
+// Home: every college as its own column, each course a fanned hand of its cards.
+// A college's own page passes `heading`: its name is the page heading and its courses are decks.
 interface Props { colleges: College[]; heading?: string }
-const { colleges, heading = 'Colleges' } = Astro.props;
+const { colleges, heading } = Astro.props;
+const home = !heading;
+// A college with nothing in it yet: three cards lying face down, in colours no unit has used yet.
+const backs = [UNIT_COLOURS[5], UNIT_COLOURS[3], UNIT_COLOURS[2]];
 ---
-<div class="shelf">
-  <h1 class="shelf__h">{heading}</h1>
-  {colleges.map((college) => (
-    <section class="shelf__college" aria-labelledby={`college-${college.slug}`}>
-      <h2 id={`college-${college.slug}`}><a href={college.href}>{college.name}</a></h2>
-      <ul class="shelf__decks" role="list">
-        {college.courses.map((course) => <li><Deck course={course} /></li>)}
-      </ul>
-    </section>
-  ))}
+<div class:list={['shelf', { 'shelf--home': home }]} data-home={home ? '' : undefined}>
+  {heading && <h1 class="shelf__h" id="shelf-h">{heading}</h1>}
+  <div class="shelf__colleges">
+    {colleges.map((college) => (
+      <section class="shelf__college" aria-labelledby={heading ? 'shelf-h' : `college-${college.slug}`}>
+        {home && (
+          <h2 class="shelf__name" id={`college-${college.slug}`}>
+            {college.courses.length ? <a href={college.href}>{college.name}</a> : college.name}
+          </h2>
+        )}
+        {college.courses.length > 0 && home && (
+          <ul class="shelf__hands" role="list">
+            {college.courses.map((course) => <li><Hand course={course} /></li>)}
+          </ul>
+        )}
+        {college.courses.length > 0 && !home && (
+          <ul class="shelf__decks" role="list">
+            {college.courses.map((course) => <li><Deck course={course} /></li>)}
+          </ul>
+        )}
+        {college.courses.length === 0 && home && (
+          <div class="hand hand--soon">
+            <span class="hand__fan" aria-hidden="true" style="--n:3">
+              {backs.map((colour, k) => (
+                <span class="card hand__card hand__back" style={`--band:${colour};--k:${k}`}><span class="hand__back-face"></span></span>
+              ))}
+            </span>
+            <p class="hand__label"><span class="hand__name">Coming soon</span></p>
+          </div>
+        )}
+        {college.courses.length === 0 && !home && (
+          <div class="shelf__decks">
+            <div class="deck deck--soon">
+              <span class="deck__stack" aria-hidden="true"><span class="deck__slot"></span></span>
+              <p class="deck__label"><span class="deck__name">Coming soon</span></p>
+            </div>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
 </div>
+
+{home && (
+  <script>
+    // Fan the hands out once per visit, and let the top card of each hand show its figure moving.
+    import { calm } from '../scripts/progress';
+    import { startPreview } from '../scripts/cards';
+    import '../scripts/field.ts';
+
+    const home = document.querySelector<HTMLElement>('[data-home]');
+    if (home && !calm()) {
+      let fanned = false;
+      try {
+        fanned = sessionStorage.getItem('mx.fanned') === '1';
+        sessionStorage.setItem('mx.fanned', '1');
+      } catch {}
+      if (!fanned) document.documentElement.classList.add('home-dealing');
+      // Passing the pointer over the name writes it out again.
+      const name = document.querySelector<HTMLElement>('[data-write]');
+      name?.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch' || name.classList.contains('is-writing') || document.documentElement.classList.contains('home-dealing')) return;
+        name.classList.add('is-writing');
+        setTimeout(() => name.classList.remove('is-writing'), 2600);
+      });
+      // The first-visit entrance is over once it has played; clear it so a re-write can run later.
+      setTimeout(() => document.documentElement.classList.remove('home-dealing'), 3200);
+
+      const live = [...home.querySelectorAll<HTMLElement>('[data-hand-live]')];
+      live.forEach((card) => startPreview(card));
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') live.forEach((card) => startPreview(card));
+      });
+    }
+  </script>
+)}

@@ -45,7 +45,6 @@ body {
   background:
     radial-gradient(120% 85% at 22% -8%, var(--table-lit) 0%, var(--table) 52%, var(--table-low) 100%) fixed,
     var(--table);
-  transition: background-color 0.7s var(--ease-out);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -77,7 +76,6 @@ img, video { display: block; max-width: 100%; }
   outline: 3px solid var(--ink);
   outline-offset: 3px;
   box-shadow: 0 0 0 9px var(--focus);
-  border-radius: 6px;
 }
 
 .sr-only {
@@ -123,12 +121,66 @@ img, video { display: block; max-width: 100%; }
 .top__crumbs li + li::before { content: '/'; margin-right: 0.55em; color: var(--on-table-2); font-weight: 500; }
 .top__crumbs [aria-current] { font-variant-numeric: tabular-nums; }
 
+/* Home: the name stands alone, centred, as the page's heading. */
+.top--home { justify-content: center; padding-top: clamp(40px, 7vh, 72px); }
+
+/* The site's name, written on: each letter's outline is drawn, then filled, the way the
+   videos write an equation. The real text is there but clear; an SVG copy lies over it. */
+.write {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.26em;
+  padding-bottom: 0.24em;
+  font-size: clamp(3.25rem, 8.4vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.write__word { position: relative; display: inline-block; }
+.write__ghost { color: transparent; }
+.write__ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.write__ink text { fill: var(--ink); stroke: var(--ink); stroke-width: 0.012em; stroke-linejoin: round; paint-order: stroke; }
+/* Underline: three periods of a sine wave in the mint the videos draw surfaces in. */
+.write__wave { position: absolute; left: 1%; top: 96%; width: 98%; height: auto; overflow: visible; }
+.write__wave path { fill: none; stroke: #2edba6; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+
+@keyframes write-stroke { from { stroke-dashoffset: 10em; } to { stroke-dashoffset: 0; } }
+@keyframes write-fill {
+  from { fill-opacity: 0; stroke: var(--stock); stroke-width: 0.022em; }
+  to { fill-opacity: 1; stroke: var(--ink); stroke-width: 0.012em; }
+}
+@keyframes wave-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.home-dealing .write__ink tspan,
+.write.is-writing .write__ink tspan {
+  stroke-dasharray: 10em;
+  animation: write-stroke 1.05s cubic-bezier(0.6, 0, 0.2, 1) backwards, write-fill 0.5s ease backwards;
+  animation-delay: calc(var(--k) * 65ms), calc(var(--k) * 65ms + 0.7s);
+}
+.home-dealing .write__wave path,
+.write.is-writing .write__wave path {
+  animation: wave-draw 0.9s var(--ease-out) backwards;
+  animation-delay: calc(var(--k) * 65ms + 0.75s);
+}
+
+/* Lettering that lies over the level curves gets a halo of table blue, the way a map
+   keeps its place names clear of its contour lines. */
+.top--home, .shelf--home, .foot--home {
+  text-shadow: 0 0 2px var(--table), 0 0 5px var(--table), 0 0 9px var(--table), 0 0 14px var(--table);
+}
+.shelf--home .card, .write { text-shadow: none; }
+
+/* The living table: level curves drawn by scripts/field.ts, under everything. */
+.field { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.field.is-on { opacity: 1; }
+
 .foot {
   padding: 96px var(--gutter) 36px;
   color: var(--on-table-2);
   font-size: 0.9375rem;
   font-weight: 500;
 }
+.foot--home { text-align: center; }
 
 /* ---------- the card ---------- */
 
@@ -360,7 +412,7 @@ html[data-playing] .card:not(.is-foil) .card__glare { opacity: 0 !important; }
 /* The empty slot keeps the card's number, the way a sticker album prints it. */
 .slot__ghost { display: none; text-align: center; }
 .slot[data-pulled] > .slot__ghost { display: block; }
-.slot__num { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: rgb(255 253 245 / 0.5); font-variant-numeric: tabular-nums; }
+.slot__num { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: rgb(255 253 245 / 0.62); font-variant-numeric: tabular-nums; }
 .slot__note { display: block; margin-top: 8px; font-size: 1.0625rem; font-weight: 700; }
 
 /* Dealt once, on arrival. */
@@ -411,12 +463,12 @@ html[data-playing] .card:not(.is-foil) .card__glare { opacity: 0 !important; }
   flex: 1 1 0;
   min-width: 10px;
   height: 22px;
-  background: rgb(10 10 18 / 0.14);
+  background: rgb(10 10 18 / 0.45);
   overflow: hidden;
 }
 .seg:first-child { border-radius: 0 0 0 6px; }
 .seg:last-child { border-radius: 0 0 6px 0; }
-.seg:hover { background: rgb(10 10 18 / 0.3); }
+.seg:hover { background: rgb(10 10 18 / 0.62); }
 .seg__fill { position: absolute; inset: 0; background: var(--ink); transform: scaleX(0); transform-origin: left; }
 .seg.is-now { background: var(--band); }
 .seg:focus-visible { z-index: 1; overflow: visible; }
@@ -519,11 +571,12 @@ html[data-playing] .card:not(.is-foil) .card__glare { opacity: 0 !important; }
 
 .shelf { padding: 36px var(--gutter) 0; }
 .shelf__h { font-size: clamp(3rem, 7vw, 6rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.01em; }
-.shelf__college { margin-top: 56px; }
-.shelf__college h2 { font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
-.shelf__college h2 a { text-decoration: none; }
-.shelf__college h2 a:hover { text-decoration: underline; }
-.shelf__decks { display: flex; flex-wrap: wrap; gap: 56px 72px; margin-top: 40px; padding: 0; list-style: none; }
+.shelf__colleges { margin-top: 20px; }
+.shelf__college + .shelf__college { margin-top: 72px; }
+.shelf__name { font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.shelf__name a { text-decoration: none; }
+.shelf__name a:hover { text-decoration: underline; }
+.shelf__decks { display: flex; flex-wrap: wrap; gap: 56px 72px; margin-top: 30px; padding: 0; list-style: none; }
 
 .deck { display: flex; align-items: flex-end; gap: 56px; text-decoration: none; }
 .deck__stack { position: relative; display: block; width: 236px; margin: 18px 44px 18px 36px; }
@@ -534,9 +587,88 @@ html[data-playing] .card:not(.is-foil) .card__glare { opacity: 0 !important; }
 .deck:hover .deck__top { transform: translateY(-12px); box-shadow: var(--shadow-lift); }
 .deck:focus-visible { border-radius: 14px; }
 .deck__label { display: grid; gap: 6px; padding-bottom: 18px; }
-.deck__code { font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: 0.012em; }
-.deck__title { font-size: 1.375rem; font-weight: 700; }
+.deck__name { font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+/* A college with nothing in it yet: one empty slot where its first deck will go. */
+.deck__slot { display: block; aspect-ratio: 5 / 7; border: 3px dashed rgb(255 253 245 / 0.55); border-radius: 14px; }
+.deck--soon .deck__label { margin: 0; }
 .deck__meta { font-size: 1.125rem; font-weight: 600; color: var(--on-table-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- home ---------- */
+
+/* Colleges side by side as equal columns, everything on each column's centre line. */
+.shelf--home { padding-top: clamp(40px, 7vh, 72px); overflow-x: clip; }
+.shelf--home .shelf__colleges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 72px 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+/* Each column is a container, so a hand can size itself to the column it sits in. */
+.shelf--home .shelf__college { margin-top: 0; text-align: center; container-type: inline-size; }
+.shelf--home .shelf__name { font-size: 2.25rem; letter-spacing: -0.015em; }
+.shelf__hands { display: grid; gap: 56px; padding: 0; list-style: none; }
+
+/* A hand of cards: each one turned about a point far below it, the last on top. */
+.hand { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.hand__fan {
+  /* A seven-card hand is about 2.9 cards wide, so a card is a third of its column. */
+  --w: clamp(112px, 35cqi, 228px);
+  --step: 9deg;
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 5 / 7;
+  /* The outer cards hang lower than the middle one; the bottom margin clears them. */
+  margin: 30px auto calc(var(--w) * 0.44);
+}
+.hand__card {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  transform-origin: 50% 175%;
+  transform: rotate(calc((var(--k) - (var(--n) - 1) / 2) * var(--step))) translateY(var(--out, 0px));
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+.hand__card .card__title { min-height: 0; padding-bottom: 6px; }
+@media (hover: hover) {
+  a.hand:hover .hand__fan { --step: 10deg; }
+  /* The card under the pointer slides up out of the hand. */
+  a.hand .hand__card:hover { --out: -26px; box-shadow: var(--shadow-lift); }
+}
+a.hand:focus-visible { border-radius: 14px; }
+a.hand:focus-visible .hand__fan { --step: 10deg; }
+
+/* A card lying face down: its back is one flat unit colour with a ring mark. */
+.hand__back-face {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--band);
+}
+.hand__back-face::before {
+  content: '';
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: max(3px, calc(var(--w) * 0.018)) solid rgb(10 10 18 / 0.26);
+  box-shadow: 0 0 0 calc(var(--w) * 0.055) var(--band), 0 0 0 calc(var(--w) * 0.073) rgb(10 10 18 / 0.26);
+}
+
+.hand__label { display: grid; justify-items: center; gap: 4px; margin: 0; }
+.hand__name { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; }
+.hand__meta { font-size: 1.0625rem; font-weight: 600; color: var(--on-table-2); font-variant-numeric: tabular-nums; }
+a.hand:hover .hand__name { text-decoration: underline; text-underline-offset: 0.16em; text-decoration-thickness: 0.07em; }
+.hand--soon .hand__name { font-size: 1.375rem; font-weight: 700; color: var(--on-table-2); }
+
+/* Fanned out once, on arrival. */
+@keyframes fan-out {
+  from { opacity: 0; transform: rotate(0deg) translateY(34px) scale(0.94); }
+}
+.home-dealing .hand__card { animation: fan-out 0.9s var(--ease-out) backwards; animation-delay: calc(var(--k) * 60ms + 900ms); }
+
 
 .lost { max-width: 34rem; padding: 96px var(--gutter) 0; }
 .lost h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
@@ -570,6 +702,13 @@ html[data-playing] .card:not(.is-foil) .card__glare { opacity: 0 !important; }
   .card__play { width: 56px; height: 56px; }
   .unit__head { margin-bottom: 22px; }
   .unit__head h2 { font-size: 2.75rem; }
+  .top--home { padding-top: 36px; }
+  .shelf--home { padding-top: 40px; }
+  .shelf--home .shelf__colleges { gap: 64px; }
+  .shelf--home .shelf__name { font-size: 1.875rem; }
+  .hand__fan { margin-top: 24px; }
+  a.hand:focus-visible .hand__fan { --step: 9deg; }
+  .hand__name { font-size: 1.5rem; }
   .unit__meta { font-size: 1.0625rem; }
   .unit__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .unit--more { padding-top: 56px; }

@@ -1,19 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Album from '../components/Album.astro';
 import Shelf from '../components/Shelf.astro';
-import { colleges, courses } from '../lib/library';
-
-// With a single course the album is the home page; with more, home is the shelf of albums.
-const only = courses.length === 1 ? courses[0] : null;
+import { colleges } from '../lib/library';
 ---
-{only ? (
-  <Base crumbs={[{ label: only.code }]} description={`Animated explainers for ${only.code} at ${only.college.name}, unit by unit.`}>
-    <h1 class="sr-only">{only.code}{only.title ? `: ${only.title}` : ''}, {only.college.name}</h1>
-    <Album course={only} />
-  </Base>
-) : (
-  <Base>
-    <Shelf colleges={colleges} />
-  </Base>
-)}
+<Base home>
+  <Shelf colleges={colleges} />
+</Base>

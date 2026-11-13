@@ -9,10 +9,10 @@ export function getStaticPaths() {
 const { course } = Astro.props;
 ---
 <Base
-  title={`${course.code} · ${course.college.name}`}
-  description={`Animated explainers for ${course.code} at ${course.college.name}, unit by unit.`}
-  crumbs={[{ label: course.college.name, href: course.college.href }, { label: course.code }]}
+  title={`${course.name} · ${course.college.name}`}
+  description={`Animated explainers for ${course.name} at ${course.college.name}, unit by unit.`}
+  crumbs={[{ label: course.college.name, href: course.college.href }, { label: course.name }]}
 >
-  <h1 class="sr-only">{course.code}{course.title ? `: ${course.title}` : ''}, {course.college.name}</h1>
+  <h1 class="sr-only">{course.name}, {course.college.name}</h1>
   <Album course={course} />
 </Base>

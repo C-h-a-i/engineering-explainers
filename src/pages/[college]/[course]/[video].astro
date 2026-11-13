@@ -18,9 +18,9 @@ const ends = v.chapters.map((c, i) => (v.chapters[i + 1]?.t ?? v.duration) - c.t
 ---
 <Base
   title={`${v.number} ${v.title}`}
-  description={`${v.title}: a ${spoken(v.duration)} animated explainer for ${course.code}, ${unit.label}.`}
+  description={`${v.title}: a ${spoken(v.duration)} animated explainer for ${course.name} at ${course.college.name}, ${unit.label}.`}
   image={poster}
-  crumbs={[{ label: course.code, href: course.href }, { label: v.number }]}
+  crumbs={[{ label: course.name, href: course.href }, { label: v.number }]}
 >
   <div class="watch" data-watch data-id={v.id} data-duration={v.duration} style={`--band:${v.colour}`}>
     <article class="film">
