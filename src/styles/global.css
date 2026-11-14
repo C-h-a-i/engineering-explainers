@@ -622,6 +622,19 @@ html[data-playing] .card:not(.is-foil) .card__glare { opacity: 0 !important; }
 .shelf--home .shelf__college { margin-top: 0; text-align: center; container-type: inline-size; }
 .shelf--home .shelf__name { font-size: 2.25rem; letter-spacing: -0.015em; }
 .shelf__hands { display: grid; gap: 56px; padding: 0; list-style: none; }
+/* Who a college's section is for, in at most two lines. Side by side, every column keeps two
+   lines' room for it, even a column with none, so the hands line up across the row. */
+.shelf__for {
+  min-height: 2.7em;
+  max-width: 24rem;
+  margin: 0.35rem auto 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--on-table-2);
+  text-wrap: balance;
+}
+.shelf__for--page { margin: 12px 0 0; max-width: none; font-size: 1.375rem; }
 
 /* A hand of cards: each one turned about a point far below it, the last on top. */
 .hand { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
@@ -718,6 +731,8 @@ a.hand:hover .hand__name { text-decoration: underline; text-underline-offset: 0.
   .unit__head h2 { font-size: 2.75rem; }
   .top--home { padding-top: 36px; }
   .top__note { font-size: 1.125rem; }
+  .shelf__for:empty { display: none; }
+  .shelf__for { min-height: 0; font-size: 1.0625rem; }
   .shelf--home { padding-top: 40px; }
   .shelf--home .shelf__colleges { gap: 64px; }
   .shelf--home .shelf__name { font-size: 1.875rem; }

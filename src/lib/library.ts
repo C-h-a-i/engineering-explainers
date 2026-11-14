@@ -41,7 +41,11 @@ export interface Course {
   name: string;
   college: { slug: string; name: string; href: string };
 }
-export interface College { slug: string; name: string; href: string; courses: Course[] }
+export interface College {
+  slug: string; name: string; href: string; courses: Course[];
+  /** One line under the college's name saying who it is for, e.g. which colleges. */
+  for?: string;
+}
 
 // `note` is the one line under the name on the home page; leave it out of library.json to show none.
 export const site: { name: string; note?: string } = (raw as any).site;
@@ -68,7 +72,7 @@ export const colleges: College[] = (raw as any).colleges.map((college: any) => {
     const videos = units.flatMap((u) => u.videos);
     return { slug: course.slug, code: course.code, title: course.title, name: course.title || course.code, href, units, videos, duration: videos.reduce((s, v) => s + v.duration, 0), college: collegeRef };
   });
-  return { ...collegeRef, courses };
+  return { ...collegeRef, for: college.for, courses };
 });
 
 export const courses: Course[] = colleges.flatMap((c) => c.courses);

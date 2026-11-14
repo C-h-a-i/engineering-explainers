@@ -826,6 +826,7 @@
     {
       "slug": "vtu-colleges",
       "name": "VTU Colleges",
+      "for": "For RVCE, BMSCE, MSRIT and other VTU colleges",
       "courses": []
     }
   ]

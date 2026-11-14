@@ -21,6 +21,10 @@ const backs = [UNIT_COLOURS[5], UNIT_COLOURS[3], UNIT_COLOURS[2]];
             {college.courses.length ? <a href={college.href}>{college.name}</a> : college.name}
           </h2>
         )}
+        {home && (college.for
+          ? <p class="shelf__for">{college.for}</p>
+          : colleges.some((c) => c.for) && <p class="shelf__for" aria-hidden="true"></p>)}
+        {!home && college.for && <p class="shelf__for shelf__for--page">{college.for}</p>}
         {college.courses.length > 0 && home && (
           <ul class="shelf__hands" role="list">
             {college.courses.map((course) => <li><Hand course={course} /></li>)}
