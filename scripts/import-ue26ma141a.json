@@ -17,6 +17,20 @@
     {"file": "math-2.3.mp4", "unit": 2, "number": "2.3", "at": 30, "title": "Particular integral II", "source": "pi2_video", "crop": "500,236,620,320"},
     {"file": "math-2.4.mp4", "unit": 2, "number": "2.4", "at": 14, "title": "Cauchy and Legendre equations", "short": "Cauchy and Legendre", "source": "cauchy_video", "scenes": {"2": "Why x^{m}"}},
     {"file": "math-2.5.mp4", "unit": 2, "number": "2.5", "at": 25, "title": "LCR, LR and CR circuits", "short": "LCR circuits", "source": "circuit_video"},
-    {"file": "math-2.6.mp4", "unit": 2, "number": "2.6", "title": "Oscillations of a spring", "short": "Spring oscillations", "source": "spring_video", "at": 140.4, "crop": "40,470,1010,600"}
+    {"file": "math-2.6.mp4", "unit": 2, "number": "2.6", "title": "Oscillations of a spring", "short": "Spring oscillations", "source": "spring_video", "at": 140.4, "crop": "40,470,1010,600"},
+    {"file": "math-3.1.mp4", "unit": 3, "number": "3.1", "title": "Forming partial differential equations", "short": "Forming PDEs", "source": "form_video"},
+    {"file": "math-3.2.mp4", "unit": 3, "number": "3.2", "title": "Lagrange's equation", "source": "lagpde_video"},
+    {"file": "math-3.3.mp4", "unit": 3, "number": "3.3", "title": "Lagrange's equation by multipliers", "short": "Lagrange by multipliers", "source": "mult_video"},
+    {"file": "math-3.4.mp4", "unit": 3, "number": "3.4", "title": "Where the heat equation comes from", "short": "The heat equation", "source": "heat_video"},
+    {"file": "math-3.5.mp4", "unit": 3, "number": "3.5", "title": "Separation of variables and the heat equation", "short": "Separation of variables", "source": "sep_video"},
+    {"file": "math-3.6.mp4", "unit": 3, "number": "3.6", "title": "Higher-order PDEs: the complementary function", "short": "CF of higher-order PDEs", "source": "cfpde_video"},
+    {"file": "math-3.7.mp4", "unit": 3, "number": "3.7", "title": "Higher-order PDEs: the particular integral I", "short": "PDE particular integral I", "source": "pipde_video", "at": 36.4},
+    {"file": "math-3.8.mp4", "unit": 3, "number": "3.8", "title": "Higher-order PDEs: the particular integral II", "short": "PDE particular integral II", "source": "pi2pde_video", "at": 279.2, "crop": "1040,100,830,880"},
+    {"file": "math-4.1.mp4", "unit": 4, "number": "4.1", "title": "The Gamma function", "source": "gamma_video"},
+    {"file": "math-4.2.mp4", "unit": 4, "number": "4.2", "title": "The Beta function", "source": "beta_video", "at": 10},
+    {"file": "math-4.3.mp4", "unit": 4, "number": "4.3", "title": "Evaluating integrals with Gamma and Beta", "short": "Gamma and Beta integrals", "source": "gbint_video"},
+    {"file": "math-4.4.mp4", "unit": 4, "number": "4.4", "title": "Power series solutions", "source": "series_video"},
+    {"file": "math-4.5.mp4", "unit": 4, "number": "4.5", "title": "The Frobenius method", "source": "frob_video", "at": 31.4},
+    {"file": "math-4.6.mp4", "unit": 4, "number": "4.6", "title": "Bessel's equation and the Bessel function", "short": "Bessel's equation", "source": "bessel_video", "scenes": {"5": "Watching J_{0} being built"}, "at": 208.5}
   ]
 }

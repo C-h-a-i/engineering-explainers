@@ -818,6 +818,741 @@
                   ]
                 }
               ]
+            },
+            {
+              "number": 3,
+              "videos": [
+                {
+                  "number": "3.1",
+                  "slug": "3-1-forming-pdes",
+                  "title": "Forming partial differential equations",
+                  "short": "Forming PDEs",
+                  "duration": 465.2,
+                  "media": "/media/pes-university/ue26ma141a/3.1",
+                  "art": {
+                    "width": 1000,
+                    "height": 696
+                  },
+                  "still": 134,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The pluck",
+                      "text": "Pluck a string, and let go. The bump doesn't just sit there. It splits into two smaller bumps, one running left, one running right. Now change the starting shape. A sharp spike. A wide hill. A double hump. Every time, the same thing happens: one copy slides left, one slides right. In symbols, the string's height is f of x plus c t, plus g of x minus c t, where f and g can be almost any shapes you like. So here's the question. If the shapes can be anything, what single law are they all obeying? By the end of this video, you'll derive it yourself."
+                    },
+                    {
+                      "t": 40.2,
+                      "title": "What a partial differential equation is",
+                      "text": "First, some language. In unit one, z was a surface over the x y plane, and it had two slopes. The slope in the x direction we now call p. The slope in the y direction we call q. And the three second derivatives, z x x, z x y and z y y, are called r, s and t. A partial differential equation is simply an equation that links x, y, z and these partial derivatives. If the highest derivative in it is a first derivative, p or q, the equation is first order. If it reaches r, s or t, it's second order. And it's called linear when the derivatives appear only to the first power, never multiplied together. Three famous examples run through this whole unit: the heat equation, the wave equation, and Laplace's equation. All three are second order, and all three are linear."
+                    },
+                    {
+                      "t": 98.3,
+                      "title": "Constants versus functions",
+                      "text": "Where do these equations come from? Remember ordinary differential equations. Take the family y equals A e to the x. Differentiate, and y prime is A e to the x as well. So y prime equals y, and the constant A has vanished. Eliminating a constant gives an ordinary differential equation. With two variables, something bigger can be eliminated: an entire function. Take z equals f of x squared plus y squared. f could be anything. A bowl. A hat. A ripple. But all of these surfaces share one symmetry: spin them around the z axis and nothing changes. Let's find the equation. Call x squared plus y squared u. By the chain rule, p equals two x times f prime of u, and q equals two y times f prime of u. Multiply the first by y, the second by x, and subtract. f prime cancels, and we get y p minus x q equals zero. And that has a meaning. The direction y, minus x points around the circle. So the equation says: walk around the circle, and your height does not change."
+                    },
+                    {
+                      "t": 173,
+                      "title": "The payoff: the wave equation",
+                      "text": "Now back to the string. u equals f of x plus c t, plus g of x minus c t. This time there are two unknown functions, so first derivatives won't be enough. Differentiate with respect to x. The inside derivative is one, so u x equals f prime plus g prime. Again: u x x equals f double prime plus g double prime. Now with respect to t. The inside derivative is c for f, and minus c for g. So u t equals c f prime, minus c g prime. Once more, and the minus sign squares away: u t t equals c squared, times f double prime plus g double prime. Look at those two results. The bracket is exactly u x x. So u t t equals c squared u x x. That is the wave equation, and it's the law that every one of those travelling bumps obeys, for any f and g that can be differentiated twice. One arbitrary function gave a first order equation. Two gave a second order equation."
+                    },
+                    {
+                      "t": 241.4,
+                      "title": "The general form",
+                      "text": "Your exam usually hides the arbitrary function in a different way: phi of u comma v equals zero, where u and v are known expressions in x, y and z, and phi is arbitrary. The key fact is that z depends on x and y. So when we differentiate with respect to x, every z contributes a p. The chain rule gives phi u, times u x plus u z p, plus phi v, times v x plus v z p, equals zero. Differentiating with respect to y gives the same thing with q. Now treat these as two equations in the two unknowns, phi u and phi v. They are not both zero, and that is only possible if the determinant of the coefficients is zero. Expand that determinant, collect the p terms and the q terms, and it always has the same shape: capital P times p, plus capital Q times q, equals capital R. This is called Lagrange's equation, and P, Q and R are Jacobians of u and v, taken in cyclic order: y z, then z x, then x y."
+                    },
+                    {
+                      "t": 314.8,
+                      "title": "Two worked examples",
+                      "text": "Example one, from your notes. phi of x y z, comma, x plus y plus z, equals zero. So u is x y z, and v is x plus y plus z. Use the Jacobians. P is u y v z minus u z v y. That's x z minus x y. Q is u z v x minus u x v z: x y minus y z. And R is u x v y minus u y v x: y z minus x z. Factor each one, flip every sign, and we get the answer in your notes: x times y minus z, p, plus y times z minus x, q, equals z times x minus y. Example two. f of x plus y plus z, comma, x squared plus y squared plus z squared, equals zero. The same three Jacobians give two z minus two y, two x minus two z, and two y minus two x. Divide by minus two: y minus z, p, plus z minus x, q, equals x minus y. Your notes stop one step early, with a product of brackets. Expand it, the z p q terms cancel, and you land on exactly this equation. Always simplify to this form. It's the one we solve in the next video."
+                    },
+                    {
+                      "t": 400.2,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the whole idea. A partial differential equation is what's left when you eliminate an arbitrary function. One arbitrary function usually gives a first order equation. Two usually give a second order one. Usually, not always: sometimes higher derivatives are needed to remove them all. For phi of u comma v equals zero, the answer is always P p plus Q q equals R, with the Jacobians in cyclic order. And three traps. First, z depends on x and y, so never drop the p and q terms when you differentiate. Second, keep the cyclic order: y z, z x, x y. Swap one, and a sign flips. Third, simplify your final answer into the P p plus Q q equals R form. And the string? Every shape it can ever take obeys one law: u t t equals c squared u x x. Next time, we run this backwards. Given P p plus Q q equals R, how do we find the surfaces?"
+                    }
+                  ]
+                },
+                {
+                  "number": "3.2",
+                  "slug": "3-2-lagranges-equation",
+                  "title": "Lagrange's equation",
+                  "duration": 513.7,
+                  "media": "/media/pes-university/ue26ma141a/3.2",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 30.8,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Running it backwards",
+                      "text": "Last time, we started with a surface, z equals f of x squared plus y squared, and eliminated f to get an equation: y p minus x q equals zero. Now let's run it backwards. Suppose all you're given is the equation. Which surfaces satisfy it? We know that every surface of revolution works. But is that all of them? And if nobody told you the answer, how would you ever find it? By the end of this video, you'll be able to solve equations like this one from scratch, and you'll see exactly why the answer has to be a surface of revolution."
+                    },
+                    {
+                      "t": 36.8,
+                      "title": "Three kinds of solution",
+                      "text": "First, what does it mean to solve a partial differential equation? Take x p plus y q equals three z. Here's one answer: z equals a x cubed plus b y cubed. Check it: x times p gives three a x cubed, y times q gives three b y cubed, and together that's three z. This answer has two arbitrary constants, a and b, so it's called a complete integral. Here's another: x cubed equals z times f of x over y, where f is an arbitrary function. A solution with an arbitrary function like this is called the general integral. And if a condition fixes the function, say f of t equals t, we get x cubed equals z x over y, which is z equals x squared y. A solution with nothing arbitrary left is a particular integral. For Lagrange's equation, the general integral is the one we're after."
+                    },
+                    {
+                      "t": 98.8,
+                      "title": "What the equation is saying",
+                      "text": "Now, the equation itself. Lagrange's equation is P p plus Q q equals R, where P, Q and R can be any functions of x, y and z. Move R across, and it says P times p, plus Q times q, plus R times minus one, equals zero. That's a dot product: the vector P, Q, R, dotted with the vector p, q, minus one, is zero. And p, q, minus one is special. It's the normal to the surface z equals z of x y. So the equation says: the arrow P, Q, R is perpendicular to the normal. In other words, at every point, the arrow lies flat along the surface. Here's what that means. Draw the arrow at every point of space, and follow the arrows. You trace out curves. Along these curves, d x, d y and d z are in the ratio P to Q to R. That is, d x over P equals d y over Q equals d z over R. These are the auxiliary equations. And any solution surface must be woven out of these curves."
+                    },
+                    {
+                      "t": 174.3,
+                      "title": "The general solution",
+                      "text": "How do we describe all those curves? Solving the auxiliary equations gives two answers of the form u equals c one, and v equals c two. Each one is a family of surfaces, and each curve is where one surface of the first family meets one surface of the second. So a curve is labelled by a pair of numbers, c one and c two. A solution surface is a whole one parameter family of curves, so its labels must be tied together by some relation: phi of c one, c two, equals zero. Replace c one by u and c two by v, and we get the general solution, phi of u comma v equals zero, provided u and v are independent. Now back to our puzzle. For y p minus x q equals zero, the auxiliary equations are d x over y equals d y over minus x equals d z over zero. A zero in a denominator just means that numerator is zero: d z equals zero, so z equals c two. From the first pair, x d x plus y d y equals zero, so x squared plus y squared equals c one. The curves are horizontal circles around the z axis. So the general solution is phi of x squared plus y squared, comma z, equals zero, or z equals f of x squared plus y squared. Every solution is a surface of revolution. There is nothing else."
+                    },
+                    {
+                      "t": 268.2,
+                      "title": "Method one: two pairs",
+                      "text": "Now the method. Method one: pick two pairs of fractions that you can integrate on their own. Example one: x p plus y q equals three z. The auxiliary equations are d x over x equals d y over y equals d z over three z. The first pair gives log x equals log y plus a constant, so x over y equals c one. The first and third give three log x equals log z plus a constant, so x cubed over z equals c two. The general solution is F of x over y, comma, x cubed over z, equals zero, or, solving for the second, x cubed equals z f of x over y. Your notes also give y cubed equals z f of x over y. That's not a different answer: y cubed over z is x cubed over z divided by x over y cubed, so it's the same family. Example two: y z p minus x z q equals x y. Careful with the sign: Q is minus x z. The first pair, d x over y z equals d y over minus x z. Cancel z, cross multiply, and x d x plus y d y equals zero, so x squared plus y squared equals c one. The first and third, d x over y z equals d z over x y. Cancel y, and x d x equals z d z, so x squared minus z squared equals c two. The general solution is F of x squared plus y squared, comma, x squared minus z squared, equals zero. One warning: you may only cancel a factor where it isn't zero."
+                    },
+                    {
+                      "t": 379.2,
+                      "title": "Method two: use the first answer",
+                      "text": "Sometimes only one pair works on its own. Example three: z times z squared plus x y, times p x minus q y, equals x to the four. So P is x z times z squared plus x y, Q is minus y z times z squared plus x y, and R is x to the four. In the first pair, the big bracket cancels, leaving d x over x equals d y over minus y, so x y equals c one. Now the first and third: x cubed d x equals z cubed plus x y z, d z. There's an x y stuck on the right, so we can't integrate yet. But along every curve, x y is the constant c one. Replace it: x cubed d x equals z cubed plus c one z, d z. Now integrate: x to the four over four equals z to the four over four plus c one z squared over two, plus a constant. Multiply by four: x to the four minus z to the four minus two c one z squared equals c two. Finally, put c one back as x y. The general solution is F of x y, comma, x to the four minus z to the four minus two x y z squared, equals zero."
+                    },
+                    {
+                      "t": 466.5,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the method. Write the auxiliary equations, d x over P equals d y over Q equals d z over R. Find two independent solutions, u equals c one and v equals c two, either from two separate pairs, or by using the first answer inside the second. Then the general solution is phi of u comma v equals zero. And the traps. Copy the signs into P, Q and R exactly. Cancel only factors that aren't zero. A zero denominator means that numerator is zero. And never leave c one in your final answer: substitute it back. Next time: what if no pair separates at all? Then we need multipliers."
+                    }
+                  ]
+                },
+                {
+                  "number": "3.3",
+                  "slug": "3-3-lagrange-by-multipliers",
+                  "title": "Lagrange's equation by multipliers",
+                  "short": "Lagrange by multipliers",
+                  "duration": 499.3,
+                  "media": "/media/pes-university/ue26ma141a/3.3",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 192.7,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "When pairs fail",
+                      "text": "In video one of this unit, we formed this equation: y minus z, p, plus z minus x, q, equals x minus y. Now let's solve it. The auxiliary equations are d x over y minus z, equals d y over z minus x, equals d z over x minus y. Try a pair. d x over y minus z equals d y over z minus x. Every one of x, y and z appears, so you can't separate the variables. Try another pair: same problem. Neither method from the last video works. We need a new trick, and it's one you've used since school."
+                    },
+                    {
+                      "t": 42.5,
+                      "title": "The equal-ratio rule",
+                      "text": "Here's the trick. If a over b equals c over d equals e over f, then each ratio also equals a plus c plus e, over b plus d plus f. In fact, you can scale each numerator and denominator first: lambda a plus mu c plus nu e, over lambda b plus mu d plus nu f, gives the same ratio. Apply this to the auxiliary equations. Every fraction equals a d x plus b d y plus c d z, over a P plus b Q plus c R. The numbers a, b and c are called multipliers, and they can be functions of x, y and z. There are two ways to use them. Type one: choose multipliers that make the denominator zero. Then the numerator must be zero too, and a d x plus b d y plus c d z equals zero is something you can integrate. Type two: choose multipliers that make the numerator the differential of the denominator, and compare with another fraction. Geometrically, type one says the vector a, b, c is perpendicular to the arrows. If it's the gradient of some function u, then u stays constant along every curve."
+                    },
+                    {
+                      "t": 121.6,
+                      "title": "Solving the puzzle",
+                      "text": "Back to our equation. Try the multipliers one, one, one. The denominators add up to y minus z, plus z minus x, plus x minus y, which is zero. So d x plus d y plus d z equals zero, and x plus y plus z equals c one. Now try x, y, z. The denominator becomes x times y minus z, plus y times z minus x, plus z times x minus y. Expand it, and every term cancels. So x d x plus y d y plus z d z equals zero, and x squared plus y squared plus z squared equals c two. Look at what that means. The first answer is a plane. The second is a sphere. A plane cuts a sphere in a circle, so the curves are circles, all turning around the line x equals y equals z. The general solution is phi of x plus y plus z, comma, x squared plus y squared plus z squared, equals zero. And that's exactly the function we started from in video one. We've run the whole process backwards."
+                    },
+                    {
+                      "t": 194.5,
+                      "title": "Another one from video one",
+                      "text": "The other equation from video one works the same way. x times y minus z, p, plus y times z minus x, q, equals z times x minus y. Multipliers one, one, one: the denominators add to x y minus x z, plus y z minus x y, plus z x minus z y, which is zero. So x plus y plus z equals c one. For the second, try one over x, one over y, one over z. Each one cancels its own letter, and the denominator becomes y minus z, plus z minus x, plus x minus y: zero again. So d x over x plus d y over y plus d z over z equals zero. That's the derivative of log of x y z, so x y z equals c two. The general solution is phi of x y z, comma, x plus y plus z, equals zero. Once again, the function we started with."
+                    },
+                    {
+                      "t": 261.6,
+                      "title": "A notes example",
+                      "text": "Now an example from your notes. x squared minus y squared minus y z, p, plus x squared minus y squared minus z x, q, equals z times x minus y. Try multipliers one, minus one, minus one. The x squared minus y squared terms cancel, minus y z plus z x cancels minus z x plus z y, and the denominator is zero. So d x minus d y minus d z equals zero, and x minus y minus z equals c one. For the second, use type two, with multipliers x, minus y, zero. The numerator is x d x minus y d y, which is half the differential of x squared minus y squared. The denominator is x cubed minus x y squared minus x squared y plus y cubed. Careful: your notes end this with minus y cubed, but it's plus. And it factors as x squared minus y squared, times x minus y. Set this equal to d z over z times x minus y, and cancel x minus y. Half d log of x squared minus y squared equals d log z, so x squared minus y squared over z squared equals c two. The general solution is f of x minus y minus z, comma, x squared minus y squared over z squared, equals zero."
+                    },
+                    {
+                      "t": 354.4,
+                      "title": "Mixing the methods",
+                      "text": "The last example mixes both methods. p x times x plus y equals q y times x plus y, minus two x plus two y plus z, times x minus y. The first pair is easy. Cancel x plus y, and d x over x equals minus d y over y, so x y equals c one. For the second, use multipliers one, one, zero on the first two fractions. The numerator is d x plus d y. The denominator is x times x plus y, minus y times x plus y, which is x plus y times x minus y. Set this equal to the third fraction, cancel x minus y, and cross multiply. Two x plus two y plus z, times d x plus d y, plus x plus y, d z, equals zero. Now the key step. Split two x plus two y plus z as x plus y, plus x plus y plus z. Your notes split it as x plus y plus z twice, which counts z one time too many. With the correct split, the whole expression is the differential of x plus y, times x plus y plus z. So x plus y, times x plus y plus z, equals c two. The general solution is F of x y, comma, x plus y times x plus y plus z, equals zero, which matches the final answer in your notes."
+                    },
+                    {
+                      "t": 446.8,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the toolkit. When no pair separates, use multipliers. Good first guesses are one, one, one, then x, y, z, then one over x, one over y, one over z, and sign patterns like one, minus one, minus one. Type one makes the denominator zero, so the numerator integrates to a constant. Type two makes the numerator the differential of the denominator. And the traps. Always expand to check that the denominator really is zero. Cancel only factors that aren't zero. Feel free to mix methods: one pair and one multiplier. And the answer always needs two independent solutions, u and v. Next time, we change direction completely: where does the heat equation come from?"
+                    }
+                  ]
+                },
+                {
+                  "number": "3.4",
+                  "slug": "3-4-the-heat-equation",
+                  "title": "Where the heat equation comes from",
+                  "short": "The heat equation",
+                  "duration": 333,
+                  "media": "/media/pes-university/ue26ma141a/3.4",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 30.8,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "A hot spot",
+                      "text": "Heat the middle of a metal rod, then take the flame away. Here's the temperature along the rod. The hot spot doesn't stay put. The peak sinks, and the heat spreads out to the sides. Now start with two hot spots. Watch the gap between them. The peaks cool down, but the valley in the middle actually warms up. So some points cool and some points warm, all at different speeds. What rule decides how fast each point changes? By the end of this video, you'll derive it from two simple facts about heat."
+                    },
+                    {
+                      "t": 33.6,
+                      "title": "The setup",
+                      "text": "Here's the setup from your notes. A long, thin rod with cross sectional area A. It's made of a uniform material with density rho, specific heat c, and thermal conductivity k. The sides are insulated, so heat can only flow along the rod, in the x direction. Let u of x comma t be the temperature at position x and time t. Now zoom in on one thin slab of the rod, between x and x plus delta x. We'll keep track of its heat: what flows in, what flows out, and what gets stored."
+                    },
+                    {
+                      "t": 69.1,
+                      "title": "Heat stored",
+                      "text": "First, storage. To raise the temperature of a piece of material, the heat you need is specific heat, times mass, times the change in temperature. The slab's volume is A delta x, so its mass is A rho delta x. So if its temperature rises by delta u, the heat stored is c times A rho delta x, times delta u. Divide by delta t, and let delta t go to zero. The rate at which the slab gains heat is c A rho delta x, times the partial derivative of u with respect to t."
+                    },
+                    {
+                      "t": 105.9,
+                      "title": "Fourier's law",
+                      "text": "Second, flow. Fourier's law says heat flows from hot to cold, at a rate proportional to the temperature gradient. The rate of flow across the area A is minus k A times u x. Why the minus sign? Suppose the temperature falls as you move right. Then u x is negative, and minus k A u x is positive: heat flows to the right, towards the colder metal. Exactly as it should. So heat flows into the slab at x at the rate R one, equals minus k A u x at x. And it flows out at x plus delta x at the rate R two, equals minus k A u x at x plus delta x. One correction to your notes: at this step they say the time derivative u t is negative. They mean the space derivative u x. Temperature falls in the direction heat flows."
+                    },
+                    {
+                      "t": 165.7,
+                      "title": "The balance",
+                      "text": "Now put the two facts together. The rate heat is stored equals the rate it flows in, minus the rate it flows out. c A rho delta x, u t, equals R one minus R two. Substitute Fourier's law, and the right side becomes k A, times u x at x plus delta x, minus u x at x. Divide both sides by c A rho delta x. On the right, we get k over c rho, times the change in the slope, divided by delta x. That's a difference quotient. As delta x goes to zero, the change in the slope over delta x becomes the second derivative, u x x. So u t equals k over c rho, times u x x. Call k over c rho alpha squared. It's called the thermal diffusivity. And we have the one dimensional heat equation: u t equals alpha squared u x x. This holds for an insulated rod of uniform material, with no heat produced inside it."
+                    },
+                    {
+                      "t": 230.5,
+                      "title": "What it means",
+                      "text": "So what is this equation telling us? u x x measures how the temperature graph bends. At a peak, the graph bends down, u x x is negative, so u t is negative: the point cools. In a valley, it bends up, u x x is positive, and the point warms. Where the graph is a straight line, u x x is zero, and nothing changes. That's exactly what we saw at the start. Watch the arrows: each one shows u t at that point, and they always point to flatten the curve. Meanwhile, the area under the curve stays the same. Heat isn't lost, it just spreads out. And alpha squared sets the speed: the bigger the diffusivity, the faster the smoothing. Copper spreads heat much faster than steel."
+                    },
+                    {
+                      "t": 279.4,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the derivation in four steps. Heat stored: c A rho delta x, u t. Fourier's law: flow rate is minus k A u x. Balance: stored equals in minus out. Then let delta x go to zero. The result is u t equals alpha squared u x x, with alpha squared equal to k over c rho. Three traps. Keep the minus sign in Fourier's law: heat flows from hot to cold. Alpha squared is k divided by c rho, not multiplied. And don't confuse it with the wave equation. The heat equation has a first derivative in time, so bumps spread and fade. The wave equation has a second derivative in time, so bumps travel. Next time, we solve the heat equation, using separation of variables."
+                    }
+                  ]
+                },
+                {
+                  "number": "3.5",
+                  "slug": "3-5-separation-of-variables",
+                  "title": "Separation of variables and the heat equation",
+                  "short": "Separation of variables",
+                  "duration": 392.5,
+                  "media": "/media/pes-university/ue26ma141a/3.5",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 23.5,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Shapes that keep their shape",
+                      "text": "Here's a rod with a messy temperature profile. As it cools, the shape changes: the sharp corners round off, and the bumps melt into each other. Now try a different starting shape: a sine wave. Watch closely. It doesn't change shape at all. It just shrinks in place, every point fading at the same rate. So some shapes can cool without changing shape. Which ones, and why should we care? By the end of this video, you'll see that these special shapes are the building blocks of every solution of the heat equation, and you'll find them using a method called separation of variables."
+                    },
+                    {
+                      "t": 38.7,
+                      "title": "Shape times amplitude",
+                      "text": "Here's the idea. A solution that keeps its shape has the form u of x comma t equals X of x times T of t. X is the shape, a function of x alone. T is the amplitude, a function of t alone, like a dial that turns the whole shape up or down. When we substitute a product like this into a partial differential equation, something useful happens: we can usually get all the x's on one side, and all the t's on the other. And then there's a key fact. If a function of x alone always equals a function of t alone, both must be constant. Change x and hold t fixed: the right side can't change, so the left side can't either. That constant is called the separation constant, k."
+                    },
+                    {
+                      "t": 88,
+                      "title": "A warm-up from your notes",
+                      "text": "Let's try it on the example from your notes. Three u x plus two u y equals zero, with u of x comma zero equal to four e to the minus x. Assume u equals X of x times Y of y. Then u x is X prime Y, and u y is X Y prime. Substitute: three X prime Y plus two X Y prime equals zero. Divide by X Y: X prime over X equals minus two thirds Y prime over Y. The left depends only on x, the right only on y, so both equal a constant, k. X prime equals k X gives X equals c one e to the k x. Y prime equals minus three halves k Y gives Y equals c two e to the minus three halves k y. Multiply: u equals c e to the k times x minus three halves y. Now use the condition. At y equals zero, u is c e to the k x, which must equal four e to the minus x. So c is four and k is minus one. The answer: u equals four e to the minus half of two x minus three y. And it checks: substitute it back, and three u x plus two u y is zero."
+                    },
+                    {
+                      "t": 172.4,
+                      "title": "Separating the heat equation",
+                      "text": "Now the heat equation, u t equals alpha squared u x x. Assume u equals X of x times T of t. Then u t is X T prime, and u x x is X double prime T. Substitute: X T prime equals alpha squared X double prime T. Divide by alpha squared X T. X double prime over X equals T prime over alpha squared T. The left side depends only on x, and the right side only on t. So both equal the same constant, k. That gives two ordinary differential equations: X double prime minus k X equals zero, and T prime minus k alpha squared T equals zero. You solved equations like these in unit two. What the solutions look like depends on the sign of k."
+                    },
+                    {
+                      "t": 228.2,
+                      "title": "Three cases",
+                      "text": "Case one: k is positive, say p squared. Then X is c one e to the p x plus c two e to the minus p x, and T is c three e to the alpha squared p squared t. That grows without limit as time goes on. Case two: k is negative, say minus p squared. Now the auxiliary equation has imaginary roots, so X is c one cos p x plus c two sin p x, and T is c three e to the minus alpha squared p squared t. That decays. Case three: k is zero. Then X is c one x plus c two, and T is just a constant: a steady state that never changes. Which one do we want? For a rod that's cooling, with no heat source, the temperature can't grow forever. So, as your notes conclude, the solution is u equals c one cos p x plus c two sin p x, times c three e to the minus alpha squared p squared t. One caveat: the k equals zero case is still a genuine solution. It's the one you need once a rod has settled into a steady state."
+                    },
+                    {
+                      "t": 304.2,
+                      "title": "The building blocks",
+                      "text": "Now look at the decay rate: alpha squared p squared. It grows with p squared. A shape with p equals two wiggles twice as fast as p equals one, and it fades four times as fast. p equals three fades nine times as fast. Wigglier shapes have more curvature, and as we saw last time, curvature is what drives the change. And here's the payoff for the start of the video. That messy profile is really a sum of sine waves. Each one keeps its shape and fades at its own rate. The wiggly ones die first, and what's left is the smooth, slow one. That's why heat always smooths things out."
+                    },
+                    {
+                      "t": 346.1,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the method. Assume a product solution. Substitute, and separate the variables. Set both sides equal to the same constant k. Solve the two ordinary differential equations. Choose the case that fits the physics. Then use the conditions to find the constants. And the traps. Use the same constant on both sides. For decay, k is minus p squared, which gives cos and sin. The exponent is minus alpha squared p squared t: both alpha and p are squared. The three constants c one, c two and c three can be merged. And always check by substituting back. Next time, we move to higher order partial differential equations with constant coefficients."
+                    }
+                  ]
+                },
+                {
+                  "number": "3.6",
+                  "slug": "3-6-cf-of-higher-order-pdes",
+                  "title": "Higher-order PDEs: the complementary function",
+                  "short": "CF of higher-order PDEs",
+                  "duration": 466.3,
+                  "media": "/media/pes-university/ue26ma141a/3.6",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 134.4,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The wave equation, factored",
+                      "text": "In the first video of this unit, we built the wave equation. With c equal to one, and y playing the part of time, it reads z x x minus z y y equals zero. Write D for d by d x, and D prime for d by d y. Then the equation is D squared minus D prime squared, acting on z, equals zero. And just like in unit two, this operator factors like ordinary algebra: D minus D prime, times D plus D prime. So here's the question. Can we solve a partial differential equation one factor at a time, the way we solved ordinary ones? If we can, we should land right back on the travelling waves we started with."
+                    },
+                    {
+                      "t": 45.2,
+                      "title": "The plan",
+                      "text": "In general, we write the equation as F of D comma D prime, acting on z, equals f of x and y. Exactly as in unit two, the solution is the complementary function plus a particular integral. The complementary function solves the equation with zero on the right, and that's this video. We'll handle equations whose operator splits into linear factors, called reducible. One correction to your notes: they expand D minus D prime, times D squared plus D prime squared, with the wrong powers. It should be D cubed minus D squared D prime plus D D prime squared minus D prime cubed."
+                    },
+                    {
+                      "t": 88.1,
+                      "title": "What one factor means",
+                      "text": "Start with a single factor: a D plus b D prime. Acting on z, that's a z x plus b z y, which is the slope of the surface in the direction a comma b. So a D plus b D prime, acting on z, equals zero says: walking in the direction a comma b, the height never changes. Which surfaces do that? Exactly the ones that are constant along those lines, the surfaces z equals phi of b x minus a y. Check it: the x derivative is b phi prime, the y derivative is minus a phi prime, and a times b, minus b times a, is zero. Here's one, for the factor D minus D prime: a ridge running along the lines x plus y equals constant. Walk along the ridge, and you stay at the same height."
+                    },
+                    {
+                      "t": 141,
+                      "title": "Adding a constant term",
+                      "text": "Now add a constant: a D plus b D prime plus c, acting on z, equals zero. That's a p plus b q equals minus c z, a Lagrange equation from video two. The auxiliary equations are d x over a equals d y over b equals d z over minus c z. The first pair gives b x minus a y equals a constant. The first and third give z equals a constant times e to the minus c x over a. So the solution is z equals e to the minus c x over a, times phi of b x minus a y. If a is zero, the factor is b D prime plus c, and the solution is e to the minus c y over b, times phi of x. If b is zero, it's e to the minus c x over a, times phi of y."
+                    },
+                    {
+                      "t": 195.8,
+                      "title": "Distinct factors",
+                      "text": "With several different factors, each one contributes its own arbitrary function, and because the equation is linear, we just add them. Back to our wave equation: D minus D prime gives phi one of x plus y, and D plus D prime gives phi two of x minus y. So z equals phi one of x plus y, plus phi two of x minus y. Two travelling waves, exactly as promised. Next, D cubed minus six D squared D prime plus eleven D D prime squared minus six D prime cubed. Every term has the same total order, three, so we can set m equals D over D prime. That gives m cubed minus six m squared plus eleven m minus six equals zero, with roots one, two and three. A factor D minus m D prime gives phi of y plus m x. So z equals phi one of y plus x, plus phi two of y plus two x, plus phi three of y plus three x."
+                    },
+                    {
+                      "t": 262.1,
+                      "title": "Lower order terms",
+                      "text": "When the equation also has first derivatives or z itself, the m trick doesn't work, and we factor directly. Take three r plus seven s plus two t plus seven p plus four q plus two z equals zero. In operator form, that's three D plus D prime plus one, times D plus two D prime plus two. The first factor has a equals three, b equals one, c equals one, giving e to the minus x over three, times phi one of x minus three y. The second has a equals one, b equals two, c equals two, giving e to the minus two x, times phi two of two x minus y. Add them, and that's the complementary function. Another one: two r minus s minus t minus p plus q equals zero factors as D minus D prime, times two D plus D prime minus one. So z equals phi one of x plus y, plus e to the x over two, times phi two of x minus two y."
+                    },
+                    {
+                      "t": 331,
+                      "title": "Repeated factors",
+                      "text": "What if a factor repeats? Just like repeated roots in unit two, we multiply by x. For a D plus b D prime plus c, squared, the solution is e to the minus c x over a, times x phi of b x minus a y, plus psi of b x minus a y. Here's why. D minus D prime, acting on x times phi of x plus y, leaves just phi of x plus y, and a second D minus D prime wipes that out. Example: D to the four minus two D squared D prime squared plus D prime to the four is D minus D prime squared, times D plus D prime squared. So z equals x phi one of x plus y, plus phi two of x plus y, plus x psi one of x minus y, plus psi two of x minus y. Another: four D cubed minus three D D prime squared plus D prime cubed is D plus D prime, times two D minus D prime squared. So z equals phi one of x minus y, plus x psi one of x plus two y, plus psi two of x plus two y. Your notes reach these final answers, but some intermediate lines have the wrong arguments. Trust the rule: b x minus a y."
+                    },
+                    {
+                      "t": 414,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the method. Factor F of D comma D prime into linear factors. Each factor a D plus b D prime plus c gives e to the minus c x over a, times an arbitrary function of b x minus a y. Add the pieces, and multiply by x for each repeat. And the traps. phi of x plus y and phi of minus x minus y are the same family, so either is fine. Don't drop the exponential when a factor has a constant term. The m equals D over D prime shortcut only works when every term has the same order. And you can always check by applying the operator. Next time: the particular integral, for right hand sides like e to the a x plus b y, and sines and cosines."
+                    }
+                  ]
+                },
+                {
+                  "number": "3.7",
+                  "slug": "3-7-pde-particular-integral-i",
+                  "title": "Higher-order PDEs: the particular integral I",
+                  "short": "PDE particular integral I",
+                  "duration": 393.1,
+                  "media": "/media/pes-university/ue26ma141a/3.7",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 36.4,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Functions that pass straight through",
+                      "text": "Here's a function with a special property: e to the two x plus three y. Differentiate it with respect to x, and you get two times the same function. Differentiate with respect to y, and you get three times it. So D acts like the number two, and D prime acts like the number three. That means any operator F of D comma D prime just multiplies this exponential by a number: F of two comma three. It goes into the machine and comes out scaled, but otherwise unchanged. You saw this in unit two. And if the machine only multiplies, there's an obvious way to undo it: divide."
+                    },
+                    {
+                      "t": 40.7,
+                      "title": "The rule",
+                      "text": "So to solve F of D comma D prime, z, equals e to the a x plus b y, try z equals e to the a x plus b y, divided by F of a comma b. Replace D by a, and D prime by b. Check it: applying the operator multiplies by F of a comma b, which cancels the denominator, and leaves exactly e to the a x plus b y. This works as long as F of a comma b is not zero. Hold on to that condition. We'll see what goes wrong when it fails."
+                    },
+                    {
+                      "t": 76.5,
+                      "title": "Example one",
+                      "text": "Example one, from your notes. Two D squared minus D D prime minus D prime squared plus D minus D prime, acting on z, equals e to the two x plus three y. First, the complementary function, using last video's method. The operator factors as two D plus D prime plus one, times D minus D prime. So the complementary function is e to the minus x over two, phi one of x minus two y, plus phi two of x plus y. Now the particular integral. Put D equals two and D prime equals three: eight, minus six, minus nine, plus two, minus three. That's minus eight. Not zero, so the particular integral is minus one eighth e to the two x plus three y. And the general solution is the complementary function plus the particular integral."
+                    },
+                    {
+                      "t": 135.3,
+                      "title": "When the rule fails",
+                      "text": "Now example two. Four D squared plus three D D prime minus D prime squared minus D minus D prime, acting on z, equals three e to the x plus two y over two. Here a is a half and b is one. Substitute: four times a quarter is one, three times a half is one and a half, then minus one, minus a half, minus one. That's zero. The rule would divide by zero. Why? Factor the operator: D plus D prime, times four D minus D prime minus one. And four times a half, minus one, minus one, is zero. So this exponential is wiped out by the second factor. It's already part of the complementary function. It's the same resonance you met in unit two, and the fix is similar: we need an extra factor, like x."
+                    },
+                    {
+                      "t": 192.6,
+                      "title": "The shift rule",
+                      "text": "Here's the general tool. Write z as e to the a x plus b y, times an unknown function phi. Differentiate with respect to x: the product rule gives e to the a x plus b y, times D plus a, acting on phi. Similarly, D prime becomes D prime plus b. So the whole operator acting on z is e to the a x plus b y, times F of D plus a comma D prime plus b, acting on phi. For our example, that shifted operator is four D squared plus three D D prime minus D prime squared plus six D minus three halves D prime. Notice there's no constant term, which is exactly why the simple rule failed. Now we need this to give three. Try phi equals x over two. Six D of x over two is three, and every other term gives zero. So the particular integral is x over two, times e to the x plus two y over two. One correction to your notes: when they factor out six D, the last term should be D inverse D prime squared, not D prime times D prime squared."
+                    },
+                    {
+                      "t": 265.9,
+                      "title": "Sines and cosines",
+                      "text": "Now sines and cosines. Differentiate sine of a x plus b y twice with respect to x, and you get minus a squared times the same sine. D D prime gives minus a b times it, and D prime squared gives minus b squared times it. So if F contains only D squared, D D prime and D prime squared, the particular integral is sine of a x plus b y, divided by F of minus a squared, minus a b, minus b squared. The same works for cosine. Example three: two z x x minus three z x y plus z y y equals sine of x minus two y. Here a is one and b is minus two. So D squared becomes minus one, D D prime becomes plus two, and D prime squared becomes minus four. F is two times minus one, minus three times two, plus minus four, which is minus twelve. So the particular integral is minus one twelfth sine of x minus two y. If that denominator had come out zero, we'd use the general method from the next video."
+                    },
+                    {
+                      "t": 343.3,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the summary. For e to the a x plus b y, divide by F of a comma b. For sine or cosine of a x plus b y, with only second order terms, divide by F of minus a squared, minus a b, minus b squared. And the traps. Always check the denominator isn't zero before dividing. If it is zero, the right hand side is already in the complementary function, so use the shift rule. D D prime becomes minus a b, not plus a b. The sine rule needs only D squared, D D prime and D prime squared terms. And the general solution is always the complementary function plus the particular integral. Next time: polynomial right hand sides, and a general method that always works."
+                    }
+                  ]
+                },
+                {
+                  "number": "3.8",
+                  "slug": "3-8-pde-particular-integral-ii",
+                  "title": "Higher-order PDEs: the particular integral II",
+                  "short": "PDE particular integral II",
+                  "duration": 470.2,
+                  "media": "/media/pes-university/ue26ma141a/3.8",
+                  "art": {
+                    "width": 830,
+                    "height": 880
+                  },
+                  "still": 279.2,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Nothing to substitute",
+                      "text": "Here's a new kind of right hand side. D squared minus D prime squared, acting on z, equals x squared plus y squared. There's no exponential here, so we can't just substitute numbers for D and D prime. Instead, we'll invert the operator as a series. Remember from algebra: one over one minus u equals one plus u plus u squared, and so on, forever. For operators acting on a polynomial, that series doesn't go on forever. Differentiate x squared plus y squared enough times, and it becomes zero. So only the first few terms of the series survive, and the infinite series becomes a short, finite calculation."
+                    },
+                    {
+                      "t": 42.6,
+                      "title": "Example a",
+                      "text": "First, factor out D squared: D squared minus D prime squared is D squared times one minus D to the minus two, D prime squared. Here D inverse means integrate with respect to x, holding y constant. Inverting, the particular integral is D to the minus two, times one plus D to the minus two D prime squared plus higher terms, acting on x squared plus y squared. The first term just gives x squared plus y squared. For the second, D prime squared turns x squared plus y squared into two, and D to the minus two turns two into x squared. The next term would need four y derivatives, which give zero, so the series stops. The bracket is x squared plus y squared plus x squared, which is two x squared plus y squared. One correction: your notes write plus two at this step. It should be plus x squared. Finally, integrate twice with respect to x. The particular integral is x to the four over six, plus x squared y squared over two. And it checks: apply the operator, and you get x squared plus y squared."
+                    },
+                    {
+                      "t": 117.1,
+                      "title": "Two different answers",
+                      "text": "Your notes also factor the operator the other way, as minus D prime squared, times one minus D prime to the minus two D squared. That gives a different looking answer: minus y squared over six, times three x squared plus y squared. Which one is right? Both. Subtract them, and the difference is x to the four plus six x squared y squared plus y to the four, over six. That's x plus y to the four, plus x minus y to the four, over twelve. A function of x plus y, plus a function of x minus y. That's part of the complementary function, so it gets absorbed into the arbitrary functions. Any two particular integrals can differ by a piece of the complementary function. So in an exam, either answer is fine. Your notes give a rule of thumb: for x to the m, y to the n, expand in powers of D inverse D prime when m is bigger than n, and in powers of D prime inverse D when n is bigger."
+                    },
+                    {
+                      "t": 180.3,
+                      "title": "Example b",
+                      "text": "Example b: D plus D prime, squared, acting on z, equals three x plus two y. Factor out D squared: D plus D prime squared is D squared times one plus D prime D inverse, squared. Now use the binomial series: one plus u to the minus two is one minus two u plus three u squared, and so on, with u equal to D prime D inverse. Apply u to three x plus two y: D inverse gives three x squared over two plus two x y, and D prime of that is two x. Apply u again, and D prime of x squared is zero, so the series stops. The bracket is three x plus two y minus four x, which is minus x plus two y. Integrate twice with respect to x: the particular integral is minus x cubed over six, plus x squared y. Your notes' other answer, three x y squared over two minus two y cubed over three, also works. Again, the two differ by a piece of the complementary function."
+                    },
+                    {
+                      "t": 249.5,
+                      "title": "The general method",
+                      "text": "Some right hand sides aren't exponentials, sines or polynomials. For example, y e to the x. Here's a method that always works, one factor at a time. Take a single factor: a D plus b D prime, acting on z, equals f of x and y. That's a Lagrange equation from video two, so the auxiliary equations are d x over a equals d y over b equals d z over f. The first pair says b x minus a y is a constant, c. So along each line b x minus a y equals c, the equation becomes an ordinary integral: a d z equals f, with y replaced by b x minus c over a, d x. Integrate along the line, and then put c back as b x minus a y. For several factors, peel them off one at a time."
+                    },
+                    {
+                      "t": 304.2,
+                      "title": "Worked example",
+                      "text": "Example: two D squared plus five D D prime plus three D prime squared, acting on z, equals y e to the x. The operator factors as two D plus three D prime, times D plus D prime. So the complementary function is phi one of three x minus two y, plus phi two of x minus y. For the particular integral, peel off one factor at a time. Step one: solve D plus D prime, acting on u, equals y e to the x. Along the lines y equals x plus c, u is the integral of x plus c, times e to the x, which is x plus c minus one, times e to the x. Put c back as y minus x: u equals y minus one, times e to the x. Step two: solve two D plus three D prime, acting on z, equals y minus one, times e to the x. Along the lines two y equals three x plus c one, z is one quarter of the integral of three x plus c one minus two, times e to the x. That's one quarter of three x plus c one minus five, times e to the x, which is one quarter of two y minus five, times e to the x. So the general solution is phi one of three x minus two y, plus phi two of x minus y, plus one quarter, two y minus five, e to the x."
+                    },
+                    {
+                      "t": 397.6,
+                      "title": "The toolkit, and the whole unit",
+                      "text": "So here's the complete toolkit for particular integrals. For e to the a x plus b y, divide by F of a comma b. If that's zero, use the shift rule. For sine or cosine, use minus a squared, minus a b and minus b squared. For polynomials, expand the inverse operator as a series and stop when the terms vanish. And for anything else, integrate along the lines, one factor at a time. A few traps. D inverse means integrate with respect to x, holding y constant. Two different looking particular integrals can both be right. And in the general method, always put c back at the end. And that completes unit three. We formed partial differential equations by eliminating functions. We solved first order equations with Lagrange's method and multipliers. We derived the heat equation and solved it by separating variables. And we built the complementary function and particular integral for higher order equations. Every one of those ideas came back to the same picture: curves and surfaces, and the directions along which things stay constant."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "number": 4,
+              "videos": [
+                {
+                  "number": "4.1",
+                  "slug": "4-1-the-gamma-function",
+                  "title": "The Gamma function",
+                  "duration": 337.7,
+                  "media": "/media/pes-university/ue26ma141a/4.1",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 185.4,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "What is half factorial",
+                      "text": "One factorial is one. Two factorial is two. Three factorial is six, then twenty four, then one hundred and twenty. Factorials are defined for whole numbers. But what would half factorial mean? Plot the factorials as dots, and you can draw a smooth curve through them. But you can draw infinitely many smooth curves through the same dots. So which one is the natural one? Over two hundred years ago, Euler found an answer, and it turns out that half factorial has a remarkable value. By the end of this video, you'll be able to compute it."
+                    },
+                    {
+                      "t": 36.6,
+                      "title": "Euler's integral",
+                      "text": "Here's Euler's definition. Gamma of alpha is the integral from zero to infinity of x to the alpha minus one, times e to the minus x, d x. It only converges when alpha is positive. Think of it as an area. For each alpha, the curve x to the alpha minus one times e to the minus x rises and then decays, and gamma of alpha is the area underneath. As alpha grows, the hump moves right and the area grows quickly. When alpha is one, the curve is just e to the minus x, and its area is exactly one. So gamma of one is one."
+                    },
+                    {
+                      "t": 76.4,
+                      "title": "The factorial rule",
+                      "text": "Now the key property. Take gamma of alpha plus one, the integral of x to the alpha, e to the minus x. Integrate by parts. The boundary term, minus x to the alpha e to the minus x, vanishes at both ends, because the exponential beats any power. What's left is alpha times the integral of x to the alpha minus one, e to the minus x. That is, gamma of alpha plus one equals alpha times gamma of alpha. Now unroll it. Gamma of n plus one is n times gamma of n, which is n times n minus one times gamma of n minus one, all the way down to gamma of one, which is one. So gamma of n plus one is n factorial. The dots sit exactly on the curve. But notice the shift by one: gamma of n plus one is n factorial, not gamma of n."
+                    },
+                    {
+                      "t": 131.6,
+                      "title": "Gamma of a half",
+                      "text": "So what's gamma of a half? Substitute x equals u squared. Then gamma of a half becomes two times the integral from zero to infinity of e to the minus u squared, d u. That's the famous bell curve integral. Here's the trick. Square it. Gamma of a half squared is four times a double integral of e to the minus u squared plus v squared, over a quarter of the plane. That's the volume under a bell shaped surface. Switch to polar coordinates. u squared plus v squared becomes r squared, and the area element becomes r d r d theta. The theta integral over a quarter turn gives pi over two, and the r integral of r e to the minus r squared gives one half. Four times pi over two times one half is pi. So gamma of a half squared is pi, and gamma of a half is root pi."
+                    },
+                    {
+                      "t": 187.3,
+                      "title": "Stepping left",
+                      "text": "The integral only works for positive alpha. But the factorial rule lets us go further. Rearrange it: gamma of alpha equals gamma of alpha plus one, divided by alpha. For example, gamma of minus a half is gamma of a half divided by minus a half, which is minus two root pi. Stepping left like this, we can reach any negative number that isn't an integer. Here's the full graph. At zero, minus one, minus two and so on, the rule would divide by zero, so gamma shoots off to infinity. Gamma is never defined at zero or the negative integers."
+                    },
+                    {
+                      "t": 227.6,
+                      "title": "Two examples, two corrections",
+                      "text": "Now two examples from your notes. Gamma of four point five. Use the rule repeatedly: three point five times two point five times one point five times zero point five, times gamma of a half. The product is six point five six two five, so gamma of four point five is six point five six two five times root pi, about eleven point six three. Your notes divide by root pi here, and get eleven point six two eight seven five. It should be a multiplication, and the value is about eleven point six three one seven. Next, gamma of minus three point five. Step right four times: divide gamma of a half by minus three point five, minus two point five, minus one point five and minus a half. Four negatives make a positive, and the product is six point five six two five again. So gamma of minus three point five is root pi over six point five six two five, about zero point two seven zero one. Your notes write the denominator as thirteen point one two five, which is twice too big."
+                    },
+                    {
+                      "t": 297.3,
+                      "title": "The payoff",
+                      "text": "So, what is half factorial? It's gamma of three halves, which is a half times gamma of a half. That's root pi over two, about zero point eight eight six. A factorial with pi in it. The traps to remember. Gamma of n plus one is n factorial, so don't drop the plus one. The integral definition needs alpha to be positive. For negative values, step using gamma of alpha equals gamma of alpha plus one over alpha. And gamma has no value at zero or at the negative integers. Next time: the beta function, and how it's secretly built out of gammas."
+                    }
+                  ]
+                },
+                {
+                  "number": "4.2",
+                  "slug": "4-2-the-beta-function",
+                  "title": "The Beta function",
+                  "duration": 334.5,
+                  "media": "/media/pes-university/ue26ma141a/4.2",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 10,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Where does pi come from",
+                      "text": "Here's an area. The curve is x to the three halves, times the square root of one minus x, from zero to one. No circles, no angles, nothing round anywhere. And yet the shaded area is exactly pi over sixteen. Where does the pi come from? And how could you know that without doing a long, painful integral? The answer is a function closely related to gamma: the beta function. By the end of this video, you'll be able to get this result in one line."
+                    },
+                    {
+                      "t": 31,
+                      "title": "The definition",
+                      "text": "The beta function takes two positive numbers, m and n. Beta of m comma n is the integral from zero to one of x to the m minus one, times one minus x to the n minus one, d x. Both m and n must be positive, or the integral blows up at the ends. Change m and n, and the shape changes. A small m piles the curve up near zero. A small n piles it up near one. Now replace x by one minus x. The curve flips over the middle, so the area doesn't change, but m and n swap places. So beta of m comma n equals beta of n comma m."
+                    },
+                    {
+                      "t": 73.7,
+                      "title": "Two other faces",
+                      "text": "Beta has two other forms that show up in exams all the time. Substitute x equals sine squared theta. As x goes from zero to one, theta sweeps a quarter turn, and the integral becomes two times the integral from zero to pi over two of sine to the two m minus one, times cos to the two n minus one, d theta. So any integral of powers of sine and cosine over a quarter turn is a beta function in disguise. Or substitute x equals t over one plus t. Now as x goes from zero to one, t runs all the way from zero to infinity, and beta becomes the integral of t to the m minus one, over one plus t to the m plus n. When you see one of these three shapes, think beta."
+                    },
+                    {
+                      "t": 123.3,
+                      "title": "Beta from gamma",
+                      "text": "Now the most important fact: beta is built out of gammas. Beta of m comma n equals gamma of m, times gamma of n, divided by gamma of m plus n. Here's why, using the same trick as last video. Write gamma of m as two times the integral of u to the two m minus one, e to the minus u squared. Do the same for gamma of n with v. Multiply, and you get a double integral over the quarter plane. Switch to polar coordinates. The integral splits into two parts. The r part gives half of gamma of m plus n. The theta part gives half of beta of m comma n, from the trig form. Four times a half times a half is one, so gamma of m times gamma of n equals beta of m comma n times gamma of m plus n. As a check, beta of a half comma a half is gamma of a half squared over gamma of one, which is pi."
+                    },
+                    {
+                      "t": 182.9,
+                      "title": "A recurrence",
+                      "text": "Here's a neat identity. Beta of m comma n equals beta of m plus one comma n, plus beta of m comma n plus one. The proof takes one line. Multiply the integrand by one, written as x plus one minus x. The x part raises the power of x by one, giving beta of m plus one comma n. The one minus x part raises the other power, giving beta of m comma n plus one. Your notes prove the same thing using the trig form, with sine squared plus cos squared equals one. It's the same idea."
+                    },
+                    {
+                      "t": 219.5,
+                      "title": "The reflection formula",
+                      "text": "Now a famous result. Your notes give you that the integral from zero to infinity of x to the p minus one over one plus x equals pi over sine p pi. Substitute y equals x over one plus x. This turns it into beta of p comma one minus p, which is gamma of p times gamma of one minus p, over gamma of one. So gamma of p times gamma of one minus p equals pi over sine p pi. One condition your notes don't mention: p must be between zero and one, or the integral doesn't converge. Example: gamma of a quarter times gamma of three quarters is pi over sine of pi over four, which is pi root two, about four point four four three."
+                    },
+                    {
+                      "t": 271.5,
+                      "title": "The payoff",
+                      "text": "Back to our area. It's beta of five halves comma three halves. That's gamma of five halves times gamma of three halves, over gamma of four. Gamma of five halves is three quarters root pi, gamma of three halves is half root pi, and gamma of four is three factorial, six. Multiply: three pi over forty eight, which is pi over sixteen. The pi came from gamma of a half, squared. One more from your notes: gamma of n plus a half over gamma of n plus one equals two n minus one, times two n minus three, all the way down to one, times root pi, over two to the n times n factorial. The traps. m and n must be positive. The denominator is gamma of m plus n, not gamma of m plus gamma of n. And the reflection formula needs p between zero and one. Next time, we put all of this to work on some hard looking integrals."
+                    }
+                  ]
+                },
+                {
+                  "number": "4.3",
+                  "slug": "4-3-gamma-and-beta-integrals",
+                  "title": "Evaluating integrals with Gamma and Beta",
+                  "short": "Gamma and Beta integrals",
+                  "duration": 429.5,
+                  "media": "/media/pes-university/ue26ma141a/4.3",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 25.8,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Three scary integrals",
+                      "text": "Here are three integrals. The integral from zero to infinity of x to the four, e to the minus x to the four. The integral from zero to infinity of x squared over one plus x to the four, cubed. And the integral from zero to pi over two of sine to the eight thirds over root cos. None of these can be done with ordinary methods. But every one of them is a gamma or beta function in disguise, and once you spot the disguise, each takes just a line or two. In this video, we'll build a short checklist of four patterns that covers every example in your notes."
+                    },
+                    {
+                      "t": 38.6,
+                      "title": "Pattern A",
+                      "text": "Pattern A is for integrals from zero to infinity with an exponential. The integral of x to the a, e to the minus b x to the c. Substitute t equals b x to the c. Then x is t over b, to the power one over c, and d x is one over c, times b to the minus one over c, times t to the one over c minus one, d t. Collect the powers of t, and the integral becomes gamma of a plus one over c, divided by c times b to the a plus one over c. That's the master formula. It needs a greater than minus one, and b and c positive."
+                    },
+                    {
+                      "t": 80.9,
+                      "title": "Pattern A in action",
+                      "text": "Example one. x to the four, e to the minus x to the four. Here a is four, b is one and c is four. So the answer is gamma of five quarters over four. Example two. The integral of a to the minus b x squared. Rewrite a to the minus b x squared as e to the minus b log a, x squared. Now a is zero, c is two, and the b in the formula is b log a. So the answer is gamma of a half over two root b log a, which is root pi over two root b log a. Your notes get root pi over root two b log a here, which is wrong. For a equals three and b equals two, the integral is about zero point five nine eight, but your notes' formula gives zero point eight four six. Example three is a product. The first integral, x e to the minus x to the eight, is gamma of a quarter over eight. The second, x squared e to the minus x to the four, is gamma of three quarters over four. Multiply, and use the reflection formula from last video: gamma of a quarter times gamma of three quarters is pi root two. The answer is root two pi over thirty two."
+                    },
+                    {
+                      "t": 164.4,
+                      "title": "The log trick",
+                      "text": "What about a log? The integral from zero to one of x to the one third, log of one over x. Substitute t equals log of one over x, so x is e to the minus t. As x runs from zero to one, t runs from infinity down to zero. The integral becomes the integral from zero to infinity of t, e to the minus four t over three. That's pattern A with a equals one, c equals one and b equals four thirds. The answer is gamma of two over four thirds squared, which is nine sixteenths."
+                    },
+                    {
+                      "t": 202.5,
+                      "title": "Pattern B",
+                      "text": "Pattern B is for integrals from zero to one with polynomial pieces. The integral of x to the p, one minus x to the q, to the r. Substitute t equals x to the q. The answer is one over q, times beta of p plus one over q, comma r plus one. Example: x to the three halves, one minus x squared, to the five halves. Here p is three halves, q is two and r is five halves. So it's a half beta of five quarters comma seven halves. Expand with gammas, and simplify with the factorial rule. The answer is four gamma of a quarter root pi, over two hundred and thirty one gamma of three quarters. Your notes write one hundred and twenty one instead of two hundred and thirty one. Numerically the integral is about zero point zero nine zero eight, and the notes' version gives zero point one seven three, so two hundred and thirty one is right."
+                    },
+                    {
+                      "t": 263.4,
+                      "title": "Pattern C",
+                      "text": "Pattern C is for powers of sine and cos from zero to pi over two. The integral of sine to the p, cos to the q, is a half beta of p plus one over two, comma q plus one over two. It needs p and q greater than minus one. Now our third scary integral: sine to the eight thirds, times cos to the minus a half. So p is eight thirds and q is minus a half. That's a half beta of eleven sixths comma a quarter. Write it with gammas and simplify. Gamma of eleven sixths is five sixths gamma of five sixths. Your notes repeat gamma of five sixths without the five sixths in one line, but their final answer is right: sixty thirteenths, gamma of five sixths, gamma of a quarter, over gamma of one twelfth. That's about one point six four three."
+                    },
+                    {
+                      "t": 317,
+                      "title": "Pattern D",
+                      "text": "Pattern D is for rational functions from zero to infinity, using the beta form from last video: t to the m minus one, over one plus t to the m plus n. Take x squared over one plus x to the four, cubed. Substitute t equals x to the four. Then x squared d x becomes a quarter, t to the minus a quarter, d t. So the integral is a quarter, beta of three quarters comma nine quarters. Simplify: gamma of nine quarters is five quarters times a quarter times gamma of a quarter, and gamma of three is two. Using the reflection formula, the answer is five pi root two over one hundred and twenty eight. Your notes reach the same answer by putting x equals root tan theta, with a slip in the middle where five over sixteen should be five over thirty two. The proof question in your notes, with a cos squared plus b sine squared in the denominator, works the same way: put tan theta equals t, and it becomes pattern D."
+                    },
+                    {
+                      "t": 384,
+                      "title": "The checklist",
+                      "text": "So here's the checklist. From zero to infinity with an exponential: pattern A, gamma. From zero to one with polynomial pieces: pattern B, beta. Sine and cos from zero to pi over two: pattern C, beta. From zero to infinity with one plus x to a power below: pattern D, beta. And the traps. Change the limits when you substitute. Don't lose the factor that comes from d x. Check the conditions, so the integral converges. And finish by simplifying with gamma of alpha plus one equals alpha gamma of alpha, and the reflection formula. Next time, we move to a new topic: solving differential equations with power series."
+                    }
+                  ]
+                },
+                {
+                  "number": "4.4",
+                  "slug": "4-4-power-series-solutions",
+                  "title": "Power series solutions",
+                  "duration": 386.8,
+                  "media": "/media/pes-university/ue26ma141a/4.4",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 338.3,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "Rediscovering sine and cosine",
+                      "text": "Pretend you've never heard of sine or cosine, and you need to solve y double prime plus y equals zero. Here's a bold guess: write y as a power series, a nought plus a one x plus a two x squared, and so on forever. Differentiate twice, substitute, and match the coefficients of each power of x. You get a rule linking the coefficients: a n plus two equals minus a n, over n plus one times n plus two. Start with a nought equal to one and a one equal to zero, and the rule spits out one, minus a half, one over twenty four, minus one over seven twenty. That's one minus x squared over two factorial, plus x to the four over four factorial, and so on. It's cosine. Watch the partial sums hug the cosine curve further and further out. The series built the function for us. That's the idea behind this whole chapter, and later it will build Bessel functions."
+                    },
+                    {
+                      "t": 59.4,
+                      "title": "Ordinary points",
+                      "text": "Start with a second order equation, P nought y double prime plus P one y prime plus P two y equals zero. Divide by P nought to get the standard form: y double prime plus P of x, y prime, plus Q of x, y equals zero. A point x nought is an ordinary point if P and Q are analytic there. In practice, that's when P nought of x nought is not zero. One correction to your notes: they say analytic means differentiable. It's stronger than that. Analytic means the function equals a convergent power series near the point."
+                    },
+                    {
+                      "t": 98.3,
+                      "title": "Singular points",
+                      "text": "If P nought of x nought is zero, the point is singular. But some singular points are mild. x nought is a regular singular point if x minus x nought times P, and x minus x nought squared times Q, both stay finite as x approaches x nought. Otherwise it's irregular. Here's the example from your notes: one minus x squared, y double prime, minus six x y prime, minus four y equals zero. P nought is zero at x equals one and x equals minus one, so those are singular. At x equals one, x minus one times P tends to three, and x minus one squared times Q tends to zero. Both finite, so x equals one is a regular singular point, and the same happens at minus one. Every other point is ordinary. For contrast, x cubed y double prime plus y equals zero: here x squared times Q is one over x, which blows up, so x equals zero is an irregular singular point. Regular singular points are the ones we'll handle next time, with the Frobenius method."
+                    },
+                    {
+                      "t": 168.2,
+                      "title": "The method",
+                      "text": "Around an ordinary point, here's the method. Assume y is the sum of a n x to the n. Differentiate twice. y prime is the sum of n a n x to the n minus one, and y double prime is the sum of n times n minus one, a n x to the n minus two. Substitute into the equation. Now the key step: shift the index so every sum has the same power of x. For example, in the sum of n times n minus one a n x to the n minus two, replace n by n plus two. It becomes the sum of n plus two times n plus one, a n plus two, x to the n. Finally, set the coefficient of each power of x to zero. That gives a recurrence for the coefficients."
+                    },
+                    {
+                      "t": 218.1,
+                      "title": "The example",
+                      "text": "Now the example from your notes: x squared plus one, y double prime, plus x y prime, minus x y equals zero, about x equals zero. P nought of zero is one, which isn't zero, so zero is an ordinary point. Substitute the series, expand, and shift the indices so every sum has x to the n. The lowest powers need care, because not every sum starts at the same place. The constant term gives two a two equals zero, so a two is zero. The x term gives six a three plus a one minus a nought equals zero. And for n of two or more, the general term gives a n plus two equals a n minus one minus n squared a n, over n plus one times n plus two."
+                    },
+                    {
+                      "t": 271.6,
+                      "title": "The solution and its reach",
+                      "text": "Now generate the coefficients. a two is zero. a three is a nought minus a one, over six. a four is a one over twelve. And a five is three fortieths, a one minus a nought. Group the terms by a nought and a one. The solution is a nought times one plus x cubed over six minus three x to the five over forty and so on, plus a one times x minus x cubed over six plus x to the four over twelve plus three x to the five over forty and so on. Two arbitrary constants, so two independent solutions. But how far does the series work? Here are partial sums compared with the true solution. Inside x between minus one and one, adding terms closes in on the true curve. Beyond one, the partial sums peel away and blow up. Why one? x squared plus one is zero at x equals plus or minus i, a distance one from the origin. A series about an ordinary point always converges at least out to the nearest singular point, even a complex one."
+                    },
+                    {
+                      "t": 343.8,
+                      "title": "Summary and exam traps",
+                      "text": "So here's the method. Check that P nought is not zero at the point. Substitute the power series. Shift the indices to a common power of x. Handle the lowest powers separately, then read off the recurrence. And write the answer as a nought times one series, plus a one times another. The traps. Don't shift indices carelessly; check where each sum starts. Don't lose the low power terms. And remember the radius of convergence: the series reaches out to the nearest singular point, real or complex. Next time: what happens at a singular point, where a plain power series fails. That's the Frobenius method."
+                    }
+                  ]
+                },
+                {
+                  "number": "4.5",
+                  "slug": "4-5-the-frobenius-method",
+                  "title": "The Frobenius method",
+                  "duration": 339.4,
+                  "media": "/media/pes-university/ue26ma141a/4.5",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 31.4,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "What a power series can't capture",
+                      "text": "Here's the equation from your notes: nine x times one minus x, y double prime, minus twelve y prime, plus four y equals zero. Try last video's method, a plain power series in x, and you find only one solution. Where's the other one? It turns out the second solution starts with x to the power seven thirds. A fractional power. And no series of whole powers, a nought plus a one x plus a two x squared and so on, can ever produce x to the seven thirds. So we need a more flexible guess. Frobenius's idea is simple: let the series start at an unknown power. Write y as x to the m, times a nought plus a one x plus a two x squared, and so on, and let the equation tell us what m is."
+                    },
+                    {
+                      "t": 50.3,
+                      "title": "When it applies",
+                      "text": "The Frobenius method works at a regular singular point. Let's check x equals zero. P nought is nine x times one minus x, which is zero at x equals zero, so zero is a singular point. Divide through: P is minus twelve over nine x times one minus x, and Q is four over nine x times one minus x. Then x times P tends to minus four thirds, and x squared times Q tends to zero. Both are finite, so x equals zero is a regular singular point, and Frobenius applies."
+                    },
+                    {
+                      "t": 88.2,
+                      "title": "The indicial equation",
+                      "text": "Substitute y equals the sum of a k, x to the m plus k. The lowest power of x is x to the m minus one, and its coefficient is nine m times m minus one, minus twelve m, times a nought. Since a nought isn't zero, this must vanish: nine m squared minus twenty one m equals zero, or three m times three m minus seven equals zero. So m is zero or seven thirds. This is called the indicial equation. Here's a shortcut that isn't in your notes: the indicial equation is always m times m minus one, plus p nought m, plus q nought, equals zero, where p nought and q nought are the limits we just found. Here that's m times m minus one, minus four thirds m, which gives the same roots in one line."
+                    },
+                    {
+                      "t": 142.7,
+                      "title": "The recurrence",
+                      "text": "Now match the higher powers of x. Your notes grind through the algebra term by term, but it all simplifies beautifully. For every k, a k equals three m plus three k minus two, over three m plus three k, times a k minus one. Check it against your notes. For k equals one, a one is three m plus one over three times m plus one, times a nought. For k equals two, a two is three m plus four over three times m plus two, times a one. Both match."
+                    },
+                    {
+                      "t": 178.6,
+                      "title": "The two solutions",
+                      "text": "Now plug in each root. For m equals zero, a one is a third, a two is one times four over three times six, and so on. That's one plus x over three plus four eighteenths x squared and so on. And here's something your notes don't mention: this series is exactly one minus x, to the power minus a third. You can check it by substituting. For m equals seven thirds, a one is eight tenths and a two is eight times eleven over ten times thirteen, so the second solution is x to the seven thirds times one plus eight tenths x plus eight times eleven over ten times thirteen x squared, and so on. The complete solution is c one times the first plus c two times the second. Notice how differently they behave near zero. The first starts at one. The second starts flat, like x to the seven thirds. And both blow up as x approaches one, the other singular point."
+                    },
+                    {
+                      "t": 240,
+                      "title": "The three cases",
+                      "text": "How the second solution looks depends on the roots of the indicial equation. Case one: the roots differ by something that isn't an integer, like zero and seven thirds. Then each root gives its own series, and you add them, exactly as we did. Case two: the roots are equal. Then one root gives only one series, and the second solution is the derivative of y with respect to m, evaluated at that root. A log x term appears. Case three: the roots differ by an integer, and some coefficients become infinite. Then replace a nought by b nought times m minus the smaller root, and take y at the larger root, plus the derivative of y with respect to m at the smaller root. Your notes state these recipes without worked examples, so focus on recognising which case you're in."
+                    },
+                    {
+                      "t": 293.3,
+                      "title": "Summary and traps",
+                      "text": "So here's the method. Check that the point is a regular singular point. Substitute y equals x to the m times a power series. The lowest power of x gives the indicial equation for m. Higher powers give the recurrence. Then decide the case: roots differing by a non integer, equal roots, or roots differing by an integer. The traps. Don't drop the x to the m factor in your final answer. Be careful when the lowest power of x comes from more than one term. And remember that the shortcut m times m minus one plus p nought m plus q nought gives the indicial equation directly. Next time, we apply all of this to Bessel's equation, and build the Bessel function."
+                    }
+                  ]
+                },
+                {
+                  "number": "4.6",
+                  "slug": "4-6-bessels-equation",
+                  "title": "Bessel's equation and the Bessel function",
+                  "short": "Bessel's equation",
+                  "duration": 351,
+                  "media": "/media/pes-university/ue26ma141a/4.6",
+                  "art": {
+                    "width": 1000,
+                    "height": 562
+                  },
+                  "still": 208.5,
+                  "added": "2026-11-14",
+                  "chapters": [
+                    {
+                      "t": 0,
+                      "title": "The shape of a drum",
+                      "text": "Hit a circular drum, and it vibrates. In its simplest mode, the centre bounces up and down while the rim stays fixed. Slice through the middle and look at the profile. It looks a bit like a cosine that fades as you move out. But it isn't a cosine, or any formula you learned at school. It's a new function, called J nought, the Bessel function of order zero. In this video, we'll build it from scratch, using every tool from this unit: the gamma function, power series, and the Frobenius method."
+                    },
+                    {
+                      "t": 32.9,
+                      "title": "Bessel's equation",
+                      "text": "Here's Bessel's equation: x squared y double prime, plus x y prime, plus x squared minus p squared, times y, equals zero. The constant p is called the order. It turns up when you separate variables in problems with circular symmetry, like a drum, or heat flowing in a cylinder. At x equals zero, P nought is x squared, which vanishes, so zero is a singular point. Dividing through, x times P is one, and x squared times Q is x squared minus p squared, which tends to minus p squared. Both finite, so it's a regular singular point. Using last video's shortcut, the indicial equation is r times r minus one, plus r, minus p squared, which is r squared minus p squared equals zero. So r equals plus or minus p."
+                    },
+                    {
+                      "t": 87.1,
+                      "title": "The recurrence",
+                      "text": "Take r equals p and match powers of x. The next power gives two p plus one, times a one, equals zero, so a one is zero. The general term gives a s equals minus a s minus two, over s times s plus two p. Since a one is zero, every odd coefficient is zero too: a three, a five, all of them. For the even ones, write s equals two m. Then a two m equals minus a two m minus two, over four m times m plus p. Unroll it, and a two m equals minus one to the m, a nought, over two to the two m, m factorial, times p plus one, times p plus two, all the way up to p plus m."
+                    },
+                    {
+                      "t": 137.2,
+                      "title": "Gamma tidies it up",
+                      "text": "That product, p plus one up to p plus m, looks messy. Here's where the gamma function comes in. Choose a nought equal to one over two to the p, gamma of p plus one. Then p plus one times p plus two, up to p plus m, times gamma of p plus one, collapses to gamma of p plus m plus one, by the factorial rule. And the powers of two combine. The result is the Bessel function of the first kind, of order p: J p of x equals the sum over m of minus one to the m, x over two to the two m plus p, over m factorial times gamma of m plus p plus one. By the ratio test, this series converges for every x."
+                    },
+                    {
+                      "t": 185.2,
+                      "title": "Watching J_{0} being built",
+                      "text": "Let's watch it work for p equals zero. Two terms give a parabola. Four terms bend it back down. Eight terms, then sixteen, and the partial sums lock onto the true curve further and further out. That's J nought. Now J one and J two alongside it. They're all decaying waves. J nought starts at one, the others start at zero. And notice where J nought crosses zero: at about two point four zero five, then five point five two. Those zeros set the frequencies of the drum.",
+                      "spoken": "Watching J nought being built"
+                    },
+                    {
+                      "t": 219.9,
+                      "title": "A sine in disguise",
+                      "text": "Here's a surprise. Take p equals one half. The first term involves gamma of three halves, which from the first video of this unit is root pi over two. Work through the series, and the whole thing collapses to root of two over pi x, times sine x. So J one half is just a sine wave, shrinking like one over root x. Here's the series, and here's that formula. They match exactly."
+                    },
+                    {
+                      "t": 248.2,
+                      "title": "The second solution",
+                      "text": "The other root, r equals minus p, gives J minus p, the same series with p replaced by minus p. When p isn't an integer, J p and J minus p are independent, and the general solution is c one J p plus c two J minus p. But when p is an integer n, something breaks. The first n terms of J minus n have gamma of zero or a negative integer in the denominator, so they vanish. Shift the index, and you get J minus n equals minus one to the n, times J n. Here's J minus one: exactly the mirror image of J one. They're not independent, so for integer orders you need a different second solution, which is beyond this course."
+                    },
+                    {
+                      "t": 295.1,
+                      "title": "Summary and the whole unit",
+                      "text": "So here's the story. Bessel's equation has a regular singular point at zero, with indicial roots plus and minus p. The odd coefficients vanish, the even ones follow a recurrence, and a gamma function tidies them into J p. The traps. Use gamma of m plus p plus one, not a factorial, when p isn't an integer. J p and J minus p are independent only when p isn't an integer. And remember J minus n equals minus one to the n, J n. That completes unit four. We started with the gamma function, a factorial for any number. We built the beta function from it, and used both to crack hard integrals. Then we solved differential equations with power series and the Frobenius method, and finally used all of it to build the Bessel function, the shape of a vibrating drum."
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
