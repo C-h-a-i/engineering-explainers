@@ -1,6 +1,16 @@
-# Math Explainers site
+# Math Explainers
 
-A static site (Astro) that shows the explainer videos as a card album: college, then course, then unit, then video.
+**Short animated videos that explain first-semester engineering maths.** Watch them at [math-explainers.pages.dev](https://math-explainers.pages.dev).
+
+There are 30 videos across the 4 units of PES University's Maths Semester 1 course, nearly 3 hours in total. They are animated with [manimGL](https://github.com/3b1b/manim), the library behind 3Blue1Brown, and based on the course's notes.
+
+This repo holds the website, built with Astro and hosted on Cloudflare Pages. It shows the videos as a card album: college, then course, then unit, then video. The animation code and video files are not in this repo.
+
+## How it was made
+
+I chose the topics and directed the videos and the site. The code was written with Claude, and the voiceover is from ElevenLabs.
+
+Made by Chaitanya Assudani, first-year CSE student at PES University, Bengaluru.
 
 ## Run it
 
@@ -67,7 +77,7 @@ ffmpeg -i big.mp4 -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 128k smaller.m
 - `src/data/library.json`: every college, course, unit and video. Edit names and titles here (site name, a course `title`, a unit `title` or `color`).
 - `public/media/<college>/<course>/<number>/`: `video.mp4`, `poster.jpg`, `art.jpg` (card picture), `preview.mp4` (silent hover clip).
 - `functions/media/[[path]].js`: lets browsers fetch part of a video at a time, which Cloudflare Pages does not do on its own. Safari and iPhones need it to play the videos. Keep it when deploying.
-- `src/styles/global.css`: all styling. `DESIGN.md` at the project root describes the design system.
+- `src/styles/global.css`: all styling.
 
 ## Notes
 
