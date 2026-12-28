@@ -13,6 +13,10 @@ interface Props {
 }
 const { title, description = 'Short animated explainers for the maths in your course, organised by college, course and unit.', image, crumbs = [], home = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const owner = site.owner;
+// "2026", or "2026–2027" once the site has been built in a later year.
+const thisYear = new Date().getFullYear();
+const years = owner?.since && owner.since < thisYear ? `${owner.since}–${thisYear}` : String(owner?.since ?? thisYear);
 
 // Home writes the site's name out, letter by letter, the way the videos write an equation.
 let n = 0;
@@ -81,7 +85,18 @@ const wave = Array.from({ length: 97 }, (_, i) => {
       <slot />
     </main>
     <footer class:list={['foot', { 'foot--home': home }]}>
-      <p>{site.name}. Animated with manimGL.</p>
+      {owner ? (
+        <Fragment>
+          <p>
+            {site.name}, made by {owner.url
+              ? <a class="foot__owner" href={owner.url} rel="author">{owner.name}</a>
+              : <span class="foot__owner">{owner.name}</span>}. Animated with manimGL.
+          </p>
+          <p class="foot__rights"><small>© {years} {owner.name}. All rights reserved.</small></p>
+        </Fragment>
+      ) : (
+        <p>{site.name}. Animated with manimGL.</p>
+      )}
     </footer>
     <script is:inline>
       // Runs before the first paint, so a returning visitor never sees the album without their

@@ -1,7 +1,12 @@
 {
   "site": {
     "name": "Math Explainers",
-    "note": "Made from your college's own notes, so every video follows your syllabus."
+    "note": "Made from your college's own notes, so every video follows your syllabus.",
+    "owner": {
+      "name": "Chaitanya Assudani",
+      "url": "https://github.com/C-h-a-i",
+      "since": 2026
+    }
   },
   "colleges": [
     {

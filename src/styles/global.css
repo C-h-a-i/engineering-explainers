@@ -194,6 +194,11 @@ img, video { display: block; max-width: 100%; }
   font-size: 0.9375rem;
   font-weight: 500;
 }
+.foot p + p { margin-top: 6px; }
+.foot small { font-size: inherit; }
+/* The maker's name is the one bright word in the footer. */
+.foot__owner { color: var(--on-table); font-weight: 700; text-decoration: none; }
+a.foot__owner:hover { text-decoration: underline; }
 .foot--home { text-align: center; }
 
 /* ---------- the card ---------- */
